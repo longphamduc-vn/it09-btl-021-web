@@ -86,8 +86,8 @@
           </p>
         </div>
 
-        <h2>2. Tổng quan 8 nút chức năng trên màn hình Quản lý hộ khẩu (<code>frmHoKhau</code>)</h2>
-        <p><code>frmHoKhau</code> đóng vai trò màn hình điều phối trung tâm: lưới phía trên hiển thị danh sách hộ khẩu, lưới phía dưới hiển thị thành viên (người phụ thuộc) đang cư trú của hộ được chọn.</p>
+        <h2>2. Tổng quan các nút trên màn hình Quản lý hộ khẩu (<code>frmHoKhau</code>)</h2>
+        <p>Sắp xếp đúng theo thứ tự từ trái sang phải, từ trên xuống dưới trên giao diện thật của <code>frmHoKhau</code> (thanh nút <strong>Hộ khẩu</strong> phía trên, thanh nút <strong>Thành viên</strong> phía dưới).</p>
         <div class="filter-bar">
           <input class="filter-input" type="search" placeholder="Lọc nhanh theo tên nút, form, SP hoặc chức năng..." data-filter-table="hoKhauBtnTable" />
         </div>
@@ -95,7 +95,8 @@
           <table id="hoKhauBtnTable">
             <thead>
               <tr>
-                <th>Nút / Sự kiện</th>
+                <th>Nhóm</th>
+                <th>Thứ tự · Nút trên giao diện</th>
                 <th>Điều kiện trước khi mở</th>
                 <th>Luồng xử lý tiếp theo</th>
                 <th>Lưới được làm mới</th>
@@ -103,51 +104,66 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Thêm hộ</strong><br /><code>NutThemHo_Click</code></td>
+                <td><span class="badge">Hộ khẩu</span></td>
+                <td><strong>1. Đăng ký hộ mới</strong><br /><code>NutThemHo_Click</code></td>
                 <td>Không yêu cầu chọn dòng trước.</td>
                 <td>Mở hộp thoại <code>frmDangKyHoMoi</code> để lập hộ khẩu mới (từ chối nếu người được chọn không đủ điều kiện làm chủ hộ: đã mất, đã chuyển đi hoặc đang là chủ hộ khác).</td>
                 <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Đổi tổ dân phố</strong><br /><code>NutSuaHo_Click</code></td>
+                <td><span class="badge">Hộ khẩu</span></td>
+                <td><strong>2. Chuyển tổ</strong><br /><code>NutSuaHo_Click</code></td>
                 <td>Phải chọn 1 hộ khẩu trên lưới trên.</td>
                 <td>Mở hộp thoại <code>frmChonToDanPho(hk)</code> để cập nhật địa bàn.</td>
                 <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Giải thể hộ</strong><br /><code>NutGiaiThe_Click</code></td>
+                <td><span class="badge">Hộ khẩu</span></td>
+                <td><strong>3. Giải thể</strong><br /><code>NutGiaiThe_Click</code></td>
                 <td>Chọn 1 hộ và xác nhận hộp thoại <em>Yes/No</em>.</td>
                 <td>Gọi thẳng <code>DieuLeHoKhau.GiaiThe</code> → <code>sp_HoKhau_GiaiThe</code> (từ chối nếu hộ vẫn còn người phụ thuộc).</td>
                 <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Nhập hộ</strong><br /><code>NutNhapHo_Click</code></td>
+                <td><span class="badge">Hộ khẩu</span></td>
+                <td><strong>4. Nhập hộ</strong><br /><code>NutNhapHo_Click</code></td>
                 <td>Chọn hộ <strong>nguồn</strong> (hộ sẽ sáp nhập vào hộ khác).</td>
                 <td>Mở hộp thoại <code>frmNhapHo(hk)</code>.</td>
                 <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Khai sinh</strong><br /><code>NutKhaiSinh_Click</code></td>
+                <td><span class="badge badge-info">Thành viên</span></td>
+                <td><strong>5. Khai sinh</strong><br /><code>NutKhaiSinh_Click</code></td>
                 <td>Chọn hộ khẩu nhận trẻ mới sinh.</td>
                 <td>Mở hộp thoại <code>frmKhaiSinh(hk.MaHoKhau)</code>.</td>
                 <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Thêm thành viên</strong><br /><code>NutThemPhuThuoc_Click</code></td>
+                <td><span class="badge badge-info">Thành viên</span></td>
+                <td><strong>6. Thêm thành viên</strong><br /><code>NutThemPhuThuoc_Click</code></td>
                 <td>Chọn hộ khẩu tiếp nhận nhân khẩu.</td>
                 <td>Mở hộp thoại <code>frmThemPhuThuoc(hk.MaHoKhau)</code> (từ chối nếu nhân khẩu đang là thành viên của hộ khẩu khác).</td>
                 <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Tách hộ</strong><br /><code>NutTachHo_Click</code></td>
+                <td><span class="badge badge-info">Thành viên</span></td>
+                <td><strong>7. Tách hộ</strong><br /><code>NutTachHo_Click</code></td>
                 <td>Chọn 1 <strong>thành viên</strong> trên lưới phía dưới.</td>
                 <td>Mở hộp thoại <code>frmTachHo(pt)</code>.</td>
                 <td>Cả 2 lưới (<code>TaiHoKhau()</code> &amp; <code>TaiPhuThuoc()</code>)</td>
               </tr>
               <tr>
-                <td><strong>Kết thúc cư trú</strong><br /><code>NutKetThuc_Click</code></td>
+                <td><span class="badge badge-info">Thành viên</span></td>
+                <td><strong>8. Kết thúc/Rời hộ</strong><br /><code>NutKetThuc_Click</code></td>
                 <td>Chọn 1 thành viên và xác nhận <em>Yes/No</em>.</td>
                 <td>Gọi <code>DieuLeHoKhau.KetThucPhuThuoc</code> với ngày hiện tại (<code>DateTime.Now.Date</code>).</td>
+                <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-info">Thành viên</span></td>
+                <td><strong>9. Sửa thành viên</strong><br /><code>nutSuaPhuThuoc</code></td>
+                <td>Chọn 1 thành viên trên lưới phía dưới.</td>
+                <td>Nút được đặt bổ sung trên <code>frmHoKhau.Designer.cs</code> (cập nhật quan hệ / nghề nghiệp qua <code>sp_NguoiPhuThuoc_Sua</code>).</td>
                 <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
               </tr>
             </tbody>
