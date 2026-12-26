@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="SoDoCSDL" id="sodocsdl31">
+    <mxGraphModel dx="1600" dy="1000" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="tblQuanHe" value="&lt;b&gt;tblQuanHe&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaQuanHe&lt;br&gt;       TenQuanHe" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblPhuong" value="&lt;b&gt;tblPhuong&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaPhuong&lt;br&gt;       TenPhuong&lt;br&gt;       DienThoai" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblNguoiPhuThuoc" value="&lt;b&gt;tblNguoiPhuThuoc&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaPhuThuoc&lt;br&gt;FK  MaHoKhau&lt;br&gt;FK  MaNhanKhau&lt;br&gt;FK  MaQuanHe&lt;br&gt;       NgheNghiep&lt;br&gt;       NgayThem&lt;br&gt;       NgayKetThuc" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="260" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblHoKhau" value="&lt;b&gt;tblHoKhau&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaHoKhau&lt;br&gt;FK  MaChuHo&lt;br&gt;FK  MaToDanPho&lt;br&gt;       NgayDangKy&lt;br&gt;       TrangThai" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="300" width="240" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblNhanKhau" value="&lt;b&gt;tblNhanKhau&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaNhanKhau&lt;br&gt;       HoTen&lt;br&gt;       NgaySinh&lt;br&gt;       GioiTinh&lt;br&gt;       CCCD&lt;br&gt;       NoiLamViec&lt;br&gt;       DiaChi&lt;br&gt;       DienThoai&lt;br&gt;       TrangThai&lt;br&gt;       NgayMat" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="700" y="260" width="260" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblToDanPho" value="&lt;b&gt;tblToDanPho&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaToDanPho&lt;br&gt;       TenToDanPho&lt;br&gt;FK  MaPhuong&lt;br&gt;FK  MaCSKV&lt;br&gt;FK  MaToTruong&lt;br&gt;       DienThoaiLienHe" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="180" width="260" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblNhanVien" value="&lt;b&gt;tblNhanVien&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaNhanVien&lt;br&gt;       HoTen&lt;br&gt;       TenDangNhap&lt;br&gt;       MatKhau&lt;br&gt;       VaiTro&lt;br&gt;       DangLamViec" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="240" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tblLichSuBienDong" value="&lt;b&gt;tblLichSuBienDong&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK  MaBienDong&lt;br&gt;FK  MaNhanKhau&lt;br&gt;       LoaiBienDong&lt;br&gt;       NgayBienDong&lt;br&gt;       MoTa&lt;br&gt;FK  MaNhanVien" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="640" width="260" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- tblPhuong -> tblToDanPho -->
+        <mxCell id="e1" value="1-N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.12;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblPhuong" target="tblToDanPho">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- tblToDanPho.MaCSKV -> tblNhanKhau -->
+        <mxCell id="e2" value="0..1 (CSKV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.22;exitDx=0;exitDy=0;entryX=1;entryY=0.12;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblToDanPho" target="tblNhanKhau">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- tblToDanPho.MaToTruong -> tblNhanKhau -->
+        <mxCell id="e3" value="0..1 (Tổ trưởng)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.42;exitDx=0;exitDy=0;entryX=1;entryY=0.28;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblToDanPho" target="tblNhanKhau">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- tblHoKhau.MaChuHo -> tblNhanKhau -->
+        <mxCell id="e4" value="1-N (chủ hộ)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblHoKhau" target="tblNhanKhau">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- tblHoKhau.MaToDanPho -> tblToDanPho (đi vòng dưới tblNhanKhau) -->
+        <mxCell id="e5" value="1-N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblHoKhau" target="tblToDanPho">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="530" />
+              <mxPoint x="1138" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- tblNguoiPhuThuoc.MaHoKhau -> tblHoKhau -->
+        <mxCell id="e6" value="1-N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblNguoiPhuThuoc" target="tblHoKhau">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- tblNguoiPhuThuoc.MaNhanKhau -> tblNhanKhau (thành viên, đi vòng dưới, tách khỏi e5) -->
+        <mxCell id="e7" value="1-N (thành viên)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblNguoiPhuThuoc" target="tblNhanKhau">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="222" y="570" />
+              <mxPoint x="882" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- tblNguoiPhuThuoc.MaQuanHe -> tblQuanHe -->
+        <mxCell id="e8" value="1-N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblNguoiPhuThuoc" target="tblQuanHe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- tblLichSuBienDong.MaNhanKhau -> tblNhanKhau -->
+        <mxCell id="e9" value="1-N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblLichSuBienDong" target="tblNhanKhau">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- tblLichSuBienDong.MaNhanVien -> tblNhanVien -->
+        <mxCell id="e10" value="1-N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="tblLichSuBienDong" target="tblNhanVien">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

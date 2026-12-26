@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT09.BTL.021 – Tóm tắt môn học Lập trình hướng sự kiện</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body data-page="home" data-root=".">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Trang chủ</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero-body">
+            <span class="badge">EHOU · Lớp CNT223 · Nhóm 9 · Đề 09</span>
+            <h1>Lập trình hướng sự kiện (IT09)</h1>
+            <p>
+              Website tóm tắt toàn bộ kiến thức môn học và hồ sơ thiết kế – cài đặt Bài tập lớn
+              <strong>Quản lý nhân khẩu của một quận</strong> (C# WinForms, SQL Server, Crystal Reports).
+              Nội dung được tách nhỏ theo từng tệp HTML để dễ đọc, dễ bảo trì và chạy qua local server.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="pages/kien-thuc.html">Bắt đầu ôn kiến thức</a>
+              <a class="btn btn-ghost" href="pages/csdl.html">Xem thiết kế CSDL</a>
+              <a class="btn btn-ghost" href="pages/bao-cao.html">Sơ đồ &amp; Báo cáo</a>
+            </div>
+          </div>
+          <img class="hero-logo" src="assets/img/project/logo_hou.png" alt="Logo Đại học Mở Hà Nội" />
+        </section>
+
+        <div class="callout info" id="serverInfo" style="display:none;"></div>
+
+        <section class="stats-grid" aria-label="Số liệu tổng quan">
+          <div class="stat-card">
+            <div class="stat-value">8 bảng</div>
+            <div class="stat-label">CSDL <code>QuanLyNhanKhau_N9</code> (3NF)</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-value">51 SP</div>
+            <div class="stat-label">2 view · 1 hàm · 3 trigger</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">19 RB</div>
+            <div class="stat-label">Ràng buộc toàn vẹn (RB01–RB19)</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-value">5 mẫu .rpt</div>
+            <div class="stat-label">Crystal Reports (Q1–Q6)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">28 / 28</div>
+            <div class="stat-label">Ca kiểm thử ràng buộc CSDL đạt</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-value">45 / 45</div>
+            <div class="stat-label">Ca nghiệp vụ tầng BUS đạt</div>
+          </div>
+        </section>
+
+        <h2>Mục lục chuyên đề (tách nhỏ theo trang)</h2>
+        <div class="card-grid">
+          <a class="card" href="pages/kien-thuc.html">
+            <h3>1. Kiến thức môn học IT09</h3>
+            <p>Tóm tắt lý thuyết xuyên suốt: lập trình hướng sự kiện, .NET Framework, WinForms, ADO.NET, SQL Server, Crystal Reports và PTTK HTTT.</p>
+            <div class="card-meta">pages/kien-thuc.html →</div>
+          </a>
+          <a class="card" href="pages/quy-trinh.html">
+            <h3>2. Quy trình &amp; Phân công</h3>
+            <p>Quy trình 7 bước thực hiện BTL, mốc nộp LMS, bảng phân công chia dọc 5 thành viên Nhóm 9 và khung chức năng BFD (20 use-case).</p>
+            <div class="card-meta">pages/quy-trinh.html →</div>
+          </a>
+          <a class="card" href="pages/csdl.html">
+            <h3>3. Cơ sở dữ liệu (SQL Server)</h3>
+            <p>Cấu trúc 8 bảng, đối chiếu 4 bảng gợi ý đề bài, 19 ràng buộc RB01–RB19, quy ước Stored Procedure, Trigger, View và mã lỗi THROW.</p>
+            <div class="card-meta">pages/csdl.html →</div>
+          </a>
+          <a class="card" href="pages/chuong-trinh.html">
+            <h3>4. Chương trình (C# WinForms)</h3>
+            <p>Kiến trúc 4 tầng (DTO / DAL / BUS / GUI), danh sách Form theo phân hệ, quy tắc giao diện, phím tắt chung và mẫu code chuẩn.</p>
+            <div class="card-meta">pages/chuong-trinh.html →</div>
+          </a>
+          <a class="card" href="pages/bao-cao.html">
+            <h3>5. Báo cáo &amp; Sơ đồ hệ thống</h3>
+            <p>5 mẫu Crystal Reports (Push mode), sơ đồ ERD, Activity tách hộ, Sequence báo tử và bộ ảnh chụp màn hình chương trình thật.</p>
+            <div class="card-meta">pages/bao-cao.html →</div>
+          </a>
+          <a class="card" href="pages/kiem-thu.html">
+            <h3>6. Kiểm thử &amp; Nộp bài</h3>
+            <p>Kết quả kiểm thử SQL / BUS / UI, tài khoản đăng nhập mẫu, lệnh chạy lại dữ liệu và checklist tự đánh dấu trước khi nộp.</p>
+            <div class="card-meta">pages/kiem-thu.html →</div>
+          </a>
+          <a class="card" href="pages/pham-duc-long.html" style="border-top: 3px solid var(--accent);">
+            <h3>★ Bảo vệ – Phạm Đức Long (Bản D09)</h3>
+            <p>Khớp đúng <code>IT09_PhamDucLong_N09_D09</code> (<code>QuanLyHoKhau.sln</code>): phân công, demo, luồng <code>NutLuu_Click</code> &amp; 6 bước thêm trường FK.</p>
+            <div class="card-meta">pages/pham-duc-long.html →</div>
+          </a>
+        </div>
+
+        <h2>Cấu trúc thư mục nguồn BTL <code>IT09.BTL.021</code></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thư mục</th>
+                <th>Nội dung chính</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>00_Quan_Ly/</code></td>
+                <td><code>DAC_TA_CHUNG.md</code>, <code>STYLE_GUIDE.md</code>, <code>PLAN_CH2_VA_CODE.md</code>, <code>WORKFLOW_LAM_BTL.md</code></td>
+                <td>Nguồn chuẩn duy nhất về tên bảng, SP, form, RBxx</td>
+              </tr>
+              <tr>
+                <td><code>01_De_Bai/</code></td>
+                <td><code>AAW607.09.pdf</code>, <code>Tai_Lieu_Huong_Dan.pdf</code>, <code>Thong_Bao_LMS.txt</code></td>
+                <td>Đề 09 &amp; mốc nộp trên LMS</td>
+              </tr>
+              <tr>
+                <td><code>02_TK/Kien_Thuc/</code></td>
+                <td>PDF và nguồn LaTeX (<code>phien_ban_1_kien_thuc.tex</code>, <code>phien_ban_2_lam_bai.tex</code>)</td>
+                <td>Tài liệu tổng hợp kiến thức ôn tập</td>
+              </tr>
+              <tr>
+                <td><code>03_Bao_Cao/</code></td>
+                <td>Báo cáo chung LaTeX, sơ đồ PlantUML (<code>diagrams/</code>) &amp; ảnh (<code>images/</code>)</td>
+                <td>Biên dịch bằng <code>xelatex main.tex</code> (2 lần)</td>
+              </tr>
+              <tr>
+                <td><code>04_CSDL/</code></td>
+                <td>Script SQL Server chia theo bảng, view/hàm, SP, trigger, dữ liệu mẫu, kiểm thử</td>
+                <td>Chạy trên Windows bằng <code>ChayTatCa.cmd</code></td>
+              </tr>
+              <tr>
+                <td><code>05_Chuong_Trinh/</code></td>
+                <td>Solution <code>QuanLyNhanKhau.sln</code> (net472, x64) &amp; công cụ <code>KiemThu/</code></td>
+                <td>Mở bằng Visual Studio 2022, nhấn F5</td>
+              </tr>
+              <tr>
+                <td><code>web_tom_tat/</code></td>
+                <td>Website HTML tóm tắt môn học + <code>server.py</code> local server</td>
+                <td>Chạy <code>./start_server.sh</code> hoặc <code>python3 server.py</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout accent">
+          <strong>Cách chạy Local Server quản lý</strong>
+          Mở terminal tại <code>IT09.BTL.021/web_tom_tat</code> và chạy <code>python3 server.py</code> (mặc định cổng <code>8080</code>).
+          Server tự ánh xạ thư mục ảnh <code>/project-images/</code> sang <code>../03_Bao_Cao/images/</code> và cung cấp API <code>/api/info</code> để thống kê tệp dự án trực tiếp.
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Tóm tắt học phần IT09 – Lập trình hướng sự kiện (Đề 09)</span>
+        <span>Nguồn chuẩn: <code>00_Quan_Ly/DAC_TA_CHUNG.md</code> · Giảng viên hướng dẫn: ThS. Bùi Văn Công</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

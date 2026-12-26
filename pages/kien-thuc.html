@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiến thức môn học IT09 – Lập trình hướng sự kiện</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="kien-thuc" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Kiến thức môn học</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">Tổng hợp từ 02_TK/Kien_Thuc/</span>
+          <h1>Kiến thức trọng tâm môn học IT09</h1>
+          <p>Hệ thống hóa 9 chương lý thuyết từ lập trình hướng sự kiện, Windows Forms, ADO.NET đến SQL Server, Crystal Reports và phân tích thiết kế hệ thống.</p>
+        </div>
+
+        <details class="module" id="chuong-1" open>
+          <summary>Chương 1 · Tổng quan lập trình hướng sự kiện &amp; .NET Framework <span class="badge">Cơ bản</span></summary>
+          <div class="module-body">
+            <ul>
+              <li><strong>Lập trình hướng sự kiện (Event-Driven):</strong> luồng thực thi không chạy tuần tự từ đầu đến cuối mà phản hồi khi có sự kiện (click chuột, nhấn phím, thay đổi văn bản, timer...).</li>
+              <li><strong>.NET Framework:</strong> gồm CLR (Common Language Runtime – quản lý bộ nhớ, garbage collection, biên dịch JIT) và BCL/FCL (thư viện lớp cơ sở, Windows Forms, ADO.NET...).</li>
+              <li><strong>Visual Studio:</strong> môi trường thiết kế giao diện kéo-thả (Designer), viết mã (Code-behind), gỡ lỗi (Debug) và quản lý Solution/Project.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module" id="chuong-2" open>
+          <summary>Chương 2 · Windows Forms – Các điều khiển nội tại <span class="badge">UI</span></summary>
+          <div class="module-body">
+            <ul>
+              <li>Mỗi điều khiển đều có 3 thành phần: <strong>Thuộc tính (Properties)</strong>, <strong>Phương thức (Methods)</strong> và <strong>Sự kiện (Events)</strong>.</li>
+              <li><strong>Form:</strong> thuộc tính quan trọng gồm <code>Text</code>, <code>StartPosition</code>, <code>AcceptButton</code> (Enter), <code>CancelButton</code> (Esc), <code>KeyPreview</code>, <code>IsMdiContainer</code>.</li>
+              <li><strong>Điều khiển cơ bản:</strong> <code>Label</code>, <code>Button</code>, <code>TextBox</code> (<code>PasswordChar</code>, <code>MaxLength</code>), <code>ComboBox</code> (<code>DropDownStyle</code>), <code>ListBox</code>, <code>CheckedListBox</code>, <code>CheckBox</code>, <code>RadioButton</code>, <code>DateTimePicker</code>, <code>ErrorProvider</code>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module" id="chuong-3">
+          <summary>Chương 3 · Điều khiển dữ liệu &amp; Cơ chế sự kiện <span class="badge">Event</span></summary>
+          <div class="module-body">
+            <ul>
+              <li><strong>ComboBox gắn dữ liệu:</strong> dùng <code>DataSource</code>, <code>DisplayMember</code> (cột hiển thị cho người dùng) và <code>ValueMember</code> (cột khóa chính lưu vào CSDL).</li>
+              <li><strong>DataGridView:</strong> hiển thị dữ liệu dạng bảng (<code>DataSource</code>, <code>ReadOnly</code>, <code>SelectionMode = FullRowSelect</code>, <code>AutoSizeColumnsMode</code>).</li>
+              <li><strong>ListView:</strong> hiển thị danh sách nhiều chế độ xem (<code>Details</code>, <code>Icons</code>, <code>List</code>).</li>
+              <li><strong>Delegate &amp; Event:</strong> <code>delegate</code> định nghĩa chữ ký phương thức; <code>event</code> bao bọc delegate để đăng ký (<code>+=</code>) và hủy đăng ký (<code>-=</code>) handler.</li>
+              <li><strong>Phân loại sự kiện:</strong> chuột (<code>Click</code>, <code>DoubleClick</code>), bàn phím (<code>KeyDown</code>, <code>KeyPress</code>, <code>KeyUp</code>), vòng đời Form (<code>Load</code>, <code>FormClosing</code>), dữ liệu (<code>SelectedIndexChanged</code>, <code>CellClick</code>).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module" id="chuong-4">
+          <summary>Chương 4 &amp; 5 · ADO.NET &amp; Lập trình CSDL trên WinForms <span class="badge badge-info">Data</span></summary>
+          <div class="module-body">
+            <ul>
+              <li><strong>Chuỗi kết nối (Connection String):</strong> đặt trong <code>App.config</code> (thẻ <code>&lt;connectionStrings&gt;</code>), không hard-code trong lớp giao diện.</li>
+              <li><strong>Các đối tượng chính:</strong> <code>SqlConnection</code>, <code>SqlCommand</code> (<code>CommandType.StoredProcedure</code>), <code>SqlParameter</code> (chống SQL Injection &amp; lỗi dấu nháy đơn <code>O'Neil</code>), <code>SqlDataReader</code>, <code>SqlDataAdapter</code>, <code>DataTable</code> / <code>DataSet</code>.</li>
+              <li><strong>Quy trình truy xuất an toàn:</strong> mở kết nối trong khối <code>using</code>, truyền tham số qua <code>SqlParameter</code>, bắt <code>SqlException</code> để hiển thị thông điệp lỗi tiếng Việt thân thiện.</li>
+              <li><strong>Kiến trúc tách lớp:</strong> tách rõ DTO (dữ liệu), DAL (gọi SP), BUS (kiểm tra nghiệp vụ &amp; phân quyền), GUI (hiển thị &amp; nhận sự kiện).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module" id="chuong-6">
+          <summary>Chương 6 · Báo cáo với Crystal Reports <span class="badge badge-accent">Report</span></summary>
+          <div class="module-body">
+            <ul>
+              <li><strong>Hai chế độ nạp dữ liệu:</strong> <em>Pull</em> (báo cáo tự kết nối CSDL bằng <code>TableLogOnInfo</code>) và <em>Push</em> (ứng dụng gọi SP ra <code>DataTable</code> rồi truyền vào <code>rpt.SetDataSource(dt)</code>). Bài tập lớn dùng kiểu <strong>Push</strong>.</li>
+              <li><strong>Cấu trúc báo cáo chuẩn:</strong> Report Header, Page Header, Group Header/Footer, Details, Report Footer, Page Footer (<code>Trang x/y</code>).</li>
+              <li><strong>Parameter &amp; Summary:</strong> truyền tiêu chí lọc, ngày in, người in sau khi gọi <code>SetDataSource</code>; bỏ chọn <em>Save Data with Report</em> trước khi đóng gói.</li>
+              <li><strong>Lưu ý nền tảng:</strong> <code>PlatformTarget</code> (<code>x64</code> hoặc <code>x86</code>) của project phải khớp đúng bản SAP Crystal Reports Runtime cài trên máy.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module" id="chuong-7">
+          <summary>Chương 7 &amp; 8 · SQL Server &amp; Cơ sở dữ liệu quan hệ <span class="badge badge-info">SQL</span></summary>
+          <div class="module-body">
+            <ul>
+              <li><strong>Chuẩn hóa dữ liệu (1NF → 2NF → 3NF):</strong> loại bỏ dư thừa và dị thường thêm/sửa/xóa; tách thông tin dùng chung ra bảng độc lập (ví dụ tách <code>tblNhanKhau</code> và <code>tblHoKhau</code>).</li>
+              <li><strong>Ràng buộc toàn vẹn:</strong> <code>PRIMARY KEY</code>, <code>FOREIGN KEY (ON DELETE NO ACTION)</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code>, filtered unique index.</li>
+              <li><strong>Đối tượng lập trình trên SQL Server:</strong> <em>View</em> (gộp bảng, ẩn độ phức tạp), <em>Scalar Function</em> (tính tuổi <code>fn_TuoiNhanKhau</code>), <em>Stored Procedure</em> (CRUD &amp; nghiệp vụ bọc <code>TRY...CATCH</code> + <code>TRAN</code> + <code>THROW</code>), <em>Trigger</em> (kiểm tra đa dòng qua bảng <code>INSERTED</code>/<code>DELETED</code>).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module" id="chuong-9">
+          <summary>Chương 9 · Phân tích &amp; Thiết kế hệ thống thông tin <span class="badge">PTTK</span></summary>
+          <div class="module-body">
+            <ul>
+              <li><strong>Sơ đồ ngữ cảnh (Context Diagram):</strong> xác định biên hệ thống và luồng trao đổi dữ liệu với các tác nhân ngoài (Công dân, Lãnh đạo công an).</li>
+              <li><strong>Sơ đồ phân cấp chức năng (BFD):</strong> phân rã chức năng theo dạng <em>động từ + bổ ngữ</em>.</li>
+              <li><strong>Biểu đồ Use-Case:</strong> mô tả các tác nhân trong hệ thống (CSKV, Quản trị) và các ca sử dụng khớp số hiệu BFD.</li>
+              <li><strong>Đặc tả nghiệp vụ:</strong> dùng <em>giả mã</em> / Activity Diagram (Tách hộ) và <em>bảng quyết định</em> / Sequence Diagram (Báo tử).</li>
+              <li><strong>ERD → Lược đồ quan hệ:</strong> thiết kế thực thể, khóa chính/ngoại, lực lượng liên kết (1-1, 1-n, n-n) rồi chuyển sang bảng vật lý.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="pager">
+          <a href="../index.html"><small>← Trang trước</small><strong>Trang chủ</strong></a>
+          <a class="next" href="quy-trinh.html"><small>Trang tiếp →</small><strong>Quy trình &amp; Phân công</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Chuyên đề 1: Kiến thức môn học IT09</span>
+        <span>Nguồn: <code>02_TK/Kien_Thuc/src/phien_ban_1_kien_thuc.tex</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

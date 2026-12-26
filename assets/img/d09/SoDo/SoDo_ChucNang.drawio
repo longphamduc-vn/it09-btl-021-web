@@ -1,0 +1,65 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="SoDoChucNang" id="sodochucnang">
+    <mxGraphModel dx="1400" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="goc" value="QUẢN LÝ NHÂN KHẨU CỦA MỘT QUẬN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1b5e20;strokeColor=#0f4114;fontColor=#ffffff;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="430" y="20" width="340" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="1. Quản lý địa bàn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="30" y="140" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="2. Quản lý nhân khẩu &amp; hộ khẩu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="320" y="140" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="3. Nghiệp vụ biến động" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="610" y="140" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="4. Thống kê &amp; báo cáo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="140" width="230" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eg1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="goc" target="m1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="100" /><mxPoint x="145" y="100" /></Array></mxGeometry></mxCell>
+        <mxCell id="eg2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="goc" target="m2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="100" /><mxPoint x="435" y="100" /></Array></mxGeometry></mxCell>
+        <mxCell id="eg3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="goc" target="m3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="100" /><mxPoint x="725" y="100" /></Array></mxGeometry></mxCell>
+        <mxCell id="eg4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="goc" target="m4"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="100" /><mxPoint x="1015" y="100" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="m1a" value="Quản lý phường" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1"><mxGeometry x="30" y="250" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m1b" value="Quản lý tổ dân phố" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1"><mxGeometry x="30" y="300" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m1c" value="Chỉ định CSKV / tổ trưởng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1"><mxGeometry x="30" y="350" width="230" height="36" as="geometry" /></mxCell>
+
+        <mxCell id="m2a" value="Quản lý hồ sơ nhân khẩu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="320" y="250" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m2b" value="Đăng ký hộ khẩu mới" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="320" y="300" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m2c" value="Quản lý người phụ thuộc" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="320" y="350" width="230" height="36" as="geometry" /></mxCell>
+
+        <mxCell id="m3a" value="Khai sinh (thêm mới)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1"><mxGeometry x="610" y="250" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m3b" value="Báo tử" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1"><mxGeometry x="610" y="300" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m3c" value="Tách hộ / Nhập hộ / Chuyển đi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1"><mxGeometry x="610" y="350" width="230" height="36" as="geometry" /></mxCell>
+
+        <mxCell id="m4a" value="Thống kê theo phường/tổ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="250" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m4b" value="Lịch sử biến động" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="300" width="230" height="36" as="geometry" /></mxCell>
+        <mxCell id="m4c" value="In báo cáo (Crystal Reports)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="350" width="230" height="36" as="geometry" /></mxCell>
+
+        <mxCell id="e1a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="m1" target="m1a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="m1" target="m1b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.85;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="m1" target="m1c"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e2a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="m2" target="m2a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="m2" target="m2b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.85;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="m2" target="m2c"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e3a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="m3" target="m3a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="m3" target="m3b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.85;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="m3" target="m3c"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e4a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="m4" target="m4a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="m4" target="m4b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.85;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="m4" target="m4c"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

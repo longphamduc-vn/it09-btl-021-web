@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hướng dẫn bảo vệ – Phạm Đức Long (IT09_PhamDucLong_N09_D09)</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="pham-duc-long" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Bảo vệ – Phạm Đức Long (Bản nộp D09)</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">Phiên bản: IT09_PhamDucLong_N09_D09 · QuanLyHoKhau.sln · CSDL QuanLyHoKhau_N09</span>
+          <h1>Phạm Đức Long – Chi tiết bảo vệ BTL</h1>
+          <p>Hướng dẫn bám sát mã nguồn thực tế trong <code>IT09_PhamDucLong_N09_D09/</code> theo đúng 4 câu hỏi/yêu cầu khi bảo vệ.</p>
+        </div>
+
+        <div class="card-grid">
+          <a class="card" href="#muc-1">
+            <h3>1. Bảng phân công &amp; phần việc</h3>
+            <p>Mở tệp phân công, kịch bản nói ngắn gọn và bảng tệp SQL/C# đúng của bản <code>QuanLyHoKhau</code>.</p>
+          </a>
+          <a class="card" href="#muc-2">
+            <h3>2. Chạy demo chức năng</h3>
+            <p>Cách chạy <code>ChayTatCa.cmd</code>, mở <code>QuanLyHoKhau.sln</code> và vào đúng các form nghiệp vụ.</p>
+          </a>
+          <a class="card" href="#muc-3">
+            <h3>3. Luồng chạy của 1 button</h3>
+            <p>Lần từng dòng <code>NutLuu_Click</code> của <code>frmTachHo</code> và <code>frmBaoTu</code> (GUI → BUS → DAL → SP).</p>
+          </a>
+          <a class="card" href="#muc-4">
+            <h3>4. Code thêm trường mới</h3>
+            <p>6 bước thêm cột <code>MaToDanPho</code> (FK → <code>tblToDanPho</code>) vào <code>tblLichSuBienDong</code>.</p>
+          </a>
+        </div>
+
+        <!-- MỤC 1 -->
+        <h2 id="muc-1">1. Mở bảng phân công nhiệm vụ, nói mình làm phần nào</h2>
+        <div class="callout">
+          <strong>Đường dẫn mở nhanh khi thầy/cô yêu cầu</strong>
+          • Bảng phân công: <code>IT09_PhamDucLong_N09_D09/00_Phan_Cong/IT09 - BẢNG PHÂN CÔNG NHIỆM VỤ - ĐỀ 09.docx</code><br />
+          • Báo cáo chính: <code>IT09_PhamDucLong_N09_D09/02_Bao_Cao/Báo cáo.pdf</code> (hoặc <code>Báo cáo.docx</code>)
+        </div>
+
+        <h3>Kịch bản trình bày ngắn gọn (30–45 giây)</h3>
+        <div class="callout accent">
+          <strong>Mẫu lời nói</strong>
+          “Em là <strong>Phạm Đức Long</strong>, thành viên Nhóm 9, phụ trách <strong>phân hệ Nghiệp vụ biến động cư trú và Lịch sử biến động</strong> trong chương trình <code>QuanLyHoKhau</code> (CSDL <code>QuanLyHoKhau_N09</code>):<br />
+          • <strong>CSDL:</strong> bảng <code>tblLichSuBienDong</code> (trong <code>02_Bang.sql</code>), các Stored Procedure nghiệp vụ dùng Transaction trong <code>08_SP_NghiepVu.sql</code> (<em>Tách hộ, Nhập hộ, Chuyển đi</em>; dải lỗi <code>65301–65314</code>) và Trigger kiểm tra toàn vẹn trong <code>04_Trigger.sql</code>.<br />
+          • <strong>Code 4 tầng:</strong> lớp <code>LichSuBienDong</code> trong <code>DTO/ThucThe.cs</code>; các hàm nghiệp vụ trong <code>DAL/KhoHoKhau.cs</code>, <code>BUS/DieuLeHoKhau.cs</code>, <code>BUS/DieuLeNhanKhau.cs</code> (<code>BaoTu</code>) và <code>DieuLeHeThong.LichSuDanhSach()</code>.<br />
+          • <strong>Giao diện &amp; Báo cáo:</strong> các form <code>frmTachHo</code>, <code>frmNhapHo</code>, <code>frmChuyenDi</code>, <code>frmBaoTu</code>, <code>frmLichSu</code> và báo cáo Crystal Reports <code>BaoCao/BienDongToDanPho.rpt</code>.”
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tầng</th>
+                <th>Tệp trong <code>IT09_PhamDucLong_N09_D09/</code></th>
+                <th>Nội dung chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bảng SQL</strong></td>
+                <td><code>03_CSDL/02_Bang.sql</code> (bảng <code>tblLichSuBienDong</code>)</td>
+                <td>Cột: <code>MaBienDong</code>, <code>MaNhanKhau</code> (FK), <code>LoaiBienDong</code>, <code>NgayBienDong</code>, <code>MoTa</code>, <code>MaNhanVien</code> (FK)</td>
+              </tr>
+              <tr>
+                <td><strong>SP nghiệp vụ</strong></td>
+                <td><code>03_CSDL/08_SP_NghiepVu.sql</code></td>
+                <td><code>sp_NghiepVu_TachHo</code>, <code>sp_NghiepVu_NhapHo</code>, <code>sp_NghiepVu_ChuyenDi</code> (bọc <code>TRY...CATCH</code> + <code>TRAN</code>, lỗi <code>65301–65314</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Hàm &amp; Trigger</strong></td>
+                <td><code>03_CSDL/03_Ham.sql</code> · <code>03_CSDL/04_Trigger.sql</code></td>
+                <td><code>fn_KiemTraChuHoHopLe</code>, trigger chặn báo tử/chuyển đi chủ hộ khi còn người phụ thuộc</td>
+              </tr>
+              <tr>
+                <td><strong>DTO</strong></td>
+                <td><code>04_Chuong_Trinh/QuanLyHoKhau/DTO/ThucThe.cs</code></td>
+                <td>Class <code>LichSuBienDong</code>, <code>HoKhau</code>, <code>NguoiPhuThuoc</code>, <code>NhanKhau</code> (dùng <code>[Cot(...)]</code> dựng lưới)</td>
+              </tr>
+              <tr>
+                <td><strong>DAL</strong></td>
+                <td><code>DAL/KhoHoKhau.cs</code> (và <code>KhoNhanKhau.cs</code>)</td>
+                <td><code>TachHo</code>, <code>NhapHo</code>, <code>ChuyenDi</code> gọi <code>Ket.ThucThi(...)</code> + <code>BoAnhXa.ThanhDanhSach&lt;T&gt;</code></td>
+              </tr>
+              <tr>
+                <td><strong>BUS</strong></td>
+                <td><code>BUS/DieuLeHoKhau.cs</code> · <code>BUS/DieuLeNhanKhau.cs</code></td>
+                <td><code>KhongOTuongLai(...)</code>, <code>Soat.BoTuTrigger(...)</code> dịch lỗi SQL thành <code>LoiDieuLe</code></td>
+              </tr>
+              <tr>
+                <td><strong>GUI</strong></td>
+                <td><code>frmTachHo.cs</code>, <code>frmNhapHo.cs</code>, <code>frmChuyenDi.cs</code>, <code>frmBaoTu.cs</code>, <code>frmLichSu.cs</code></td>
+                <td>Các form có cặp <code>.cs</code> + <code>.Designer.cs</code> + <code>.resx</code> (tạo bằng Designer)</td>
+              </tr>
+              <tr>
+                <td><strong>Báo cáo</strong></td>
+                <td><code>QuanLyHoKhau/BaoCao/BienDongToDanPho.rpt</code></td>
+                <td>Biến động theo tổ dân phố trong khoảng thời gian</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- MỤC 2 -->
+        <h2 id="muc-2">2. Chạy chương trình &amp; vào phần chức năng mình làm</h2>
+        <ol>
+          <li><strong>Tạo CSDL:</strong> chạy <code>IT09_PhamDucLong_N09_D09/03_CSDL/ChayTatCa.cmd</code> (tạo CSDL <code>QuanLyHoKhau_N09</code>, nạp <code>10_DuLieuMau.sql</code> và <code>11_DuLieuMau_BienDong.sql</code>).</li>
+          <li><strong>Mở Solution:</strong> mở <code>IT09_PhamDucLong_N09_D09/04_Chuong_Trinh/QuanLyHoKhau.sln</code> bằng Visual Studio 2022 → nhấn <strong>F5</strong>.</li>
+          <li><strong>Đăng nhập:</strong> xem tài khoản trong <code>03_CSDL/10_DuLieuMau.sql</code> (bảng <code>tblNhanVien</code> lưu <code>TenDangNhap</code>, <code>MatKhau</code>, <code>VaiTro</code>).</li>
+          <li><strong>Mở chức năng mình làm từ <code>frmChinh</code>:</strong>
+            <ul>
+              <li>Vào <strong>Hộ khẩu</strong> (<code>frmHoKhau</code>) → chọn hộ đang hoạt động → thực hiện <strong>Tách hộ</strong> (<code>frmTachHo</code>), <strong>Nhập hộ</strong> (<code>frmNhapHo</code>).</li>
+              <li>Vào <strong>Nhân khẩu</strong> (<code>frmNhanKhau</code>) → chọn nhân khẩu còn sống → thực hiện <strong>Chuyển đi</strong> (<code>frmChuyenDi</code>), <strong>Báo tử</strong> (<code>frmBaoTu</code>).</li>
+              <li>Vào <strong>Lịch sử biến động</strong> (<code>frmLichSu</code>) → xem lại toàn bộ bản ghi vừa phát sinh kèm tên nhân viên thực hiện.</li>
+              <li>Vào <strong>Báo cáo</strong> (<code>frmBaoCao</code>) → chọn báo cáo <code>BienDongToDanPho.rpt</code>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="callout info">
+          <strong>Xem ngay ảnh giao diện &amp; chi tiết từng chức năng bên dưới</strong>
+          Toàn bộ ảnh màn hình thật (gồm cả 4 hộp thoại <code>frmTachHo</code>, <code>frmNhapHo</code>, <code>frmChuyenDi</code>, <code>frmBaoTu</code> mới chụp từ Windows) đã được gộp thẳng vào mục <a href="#muc-2-giao-dien"><strong>2.1. Chi tiết chức năng &amp; giao diện thật</strong></a> ngay bên dưới.
+        </div>
+
+        <h3 id="muc-2-giao-dien">2.1. Trình chiếu chi tiết chức năng &amp; giao diện (Bản D09)</h3>
+        <p><small>Dùng nút <strong>← Trước / Tiếp →</strong>, phím mũi tên <span class="kbd">←</span> <span class="kbd">→</span>, bấm thẻ slide bên dưới hoặc nhấn <strong>Toàn màn hình</strong> khi thuyết trình. Nhấn vào ảnh để phóng to.</small></p>
+
+        <div class="slide-deck" data-slide-deck>
+          <div class="slide-toolbar">
+            <span class="slide-counter" data-slide-counter>Slide 1 / 7</span>
+            <span style="font-size:12px;color:var(--text-muted);">
+              Phím tắt: <span class="kbd">←</span> <span class="kbd">→</span> / <span class="kbd">Space</span> chuyển · <span class="kbd">1–7</span> chọn nhanh · <span class="kbd">Home</span>/<span class="kbd">End</span> · <span class="kbd">F</span> toàn màn hình
+            </span>
+            <div class="slide-controls">
+              <button class="btn" type="button" data-slide-prev>← Trước</button>
+              <button class="btn btn-primary" type="button" data-slide-next>Tiếp →</button>
+              <button class="btn" type="button" data-slide-fs>⛶ Toàn màn hình</button>
+            </div>
+          </div>
+
+          <div class="slide-viewport">
+            <article class="slide-item active">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/09_HoKhau.png" alt="Slide 1: frmHoKhau – Quản lý hộ khẩu và danh sách thành viên" />
+              </div>
+              <div class="slide-info">
+                <span class="badge">Màn hình trung tâm · frmHoKhau</span>
+                <h4>1. Quản lý hộ khẩu &amp; thành viên</h4>
+                <p>Điểm xuất phát cho các nghiệp vụ biến động hộ khẩu trong phân hệ của Phạm Đức Long.</p>
+                <ul>
+                  <li><strong>Hiển thị:</strong> lưới danh sách hộ khẩu (chủ hộ, tổ dân phố, phường, ngày đăng ký, trạng thái, sĩ số) và lưới người phụ thuộc bên dưới.</li>
+                  <li><strong>Thao tác chính:</strong> chọn 1 hộ đang hoạt động → mở <em>Tách hộ</em> (<code>frmTachHo</code>) hoặc <em>Nhập hộ</em> (<code>frmNhapHo</code>).</li>
+                  <li><strong>Kết nối dữ liệu:</strong> <code>DieuLeHoKhau.DanhSach()</code> → <code>KhoHoKhau</code> → <code>sp_HoKhau_DanhSach</code>.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="slide-item">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/17_TachHo.png" alt="Slide 2: frmTachHo – Hộp thoại Tách hộ (ảnh chụp thật từ Windows)" />
+              </div>
+              <div class="slide-info">
+                <span class="badge badge-accent">Nghiệp vụ 1 · frmTachHo</span>
+                <h4>2. Tách hộ khẩu mới</h4>
+                <p>Tách một người phụ thuộc đang hoạt động ra khỏi hộ cũ để lập thành hộ khẩu mới (làm chủ hộ mới).</p>
+                <ul>
+                  <li><strong>Điều khiển:</strong> <code>hopToDanPho</code> (chọn tổ dân phố mới), <code>chonNgay</code> (ngày tách), nút <code>NutLuu</code> / <code>NutHuy</code>.</li>
+                  <li><strong>Xử lý Transaction:</strong> đóng <code>NgayKetThuc</code> ở hộ cũ → <code>INSERT tblHoKhau</code> lấy <code>SCOPE_IDENTITY()</code> → ghi lịch sử <code>Tách hộ</code>.</li>
+                  <li><strong>Ràng buộc / Mã lỗi:</strong> <code>65301</code> (không tìm thấy NPT), <code>65303</code> (tuổi &lt; 18), <code>65305</code> (ngày tương lai), <code>65306</code> (trước ngày vào hộ), <code>65307</code> (chủ hộ không hợp lệ).</li>
+                  <li><strong>Phím tắt:</strong> <span class="kbd">Alt+T</span> tổ dân phố · <span class="kbd">Alt+N</span> ngày tách · <span class="kbd">Enter</span>/<span class="kbd">Alt+L</span> Lưu · <span class="kbd">Esc</span>/<span class="kbd">Alt+H</span> Hủy.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="slide-item">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/18_NhapHo.png" alt="Slide 3: frmNhapHo – Hộp thoại Nhập hộ (ảnh chụp thật từ Windows)" />
+              </div>
+              <div class="slide-info">
+                <span class="badge badge-accent">Nghiệp vụ 2 · frmNhapHo</span>
+                <h4>3. Nhập (gộp) hộ khẩu</h4>
+                <p>Giải thể hộ nguồn và chuyển toàn bộ chủ hộ cũ + người phụ thuộc sang hộ khẩu đích đang hoạt động.</p>
+                <ul>
+                  <li><strong>Điều khiển:</strong> <code>hopHoDich</code> (lọc hộ đang hoạt động, khác hộ nguồn), <code>hopQuanHe</code> (quan hệ chủ hộ cũ với chủ hộ đích), <code>chonNgay</code>, <code>NutLuu</code> / <code>NutHuy</code>.</li>
+                  <li><strong>Xử lý Transaction:</strong> chuyển thành viên sang hộ đích (quan hệ mặc định <em>Khác</em>) → đóng dòng cũ → thêm chủ hộ cũ theo <code>hopQuanHe</code> → đặt hộ nguồn <code>Đã giải thể</code> → ghi lịch sử <code>Nhập hộ</code>.</li>
+                  <li><strong>Ràng buộc / Mã lỗi:</strong> <code>65302</code> (hộ cũ), <code>65308</code> (trùng hộ), <code>65309</code> (hộ đích), <code>65310</code> (chủ hộ cũ không còn cư trú).</li>
+                  <li><strong>Phím tắt:</strong> <span class="kbd">Alt+K</span> hộ đích · <span class="kbd">Alt+Q</span> quan hệ · <span class="kbd">Alt+N</span> ngày nhập · <span class="kbd">Enter</span>/<span class="kbd">Alt+L</span> Lưu · <span class="kbd">Esc</span>/<span class="kbd">Alt+H</span> Hủy.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="slide-item">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/19_ChuyenDi.png" alt="Slide 4: frmChuyenDi – Hộp thoại Chuyển đi (ảnh chụp thật từ Windows)" />
+              </div>
+              <div class="slide-info">
+                <span class="badge badge-accent">Nghiệp vụ 3 · frmChuyenDi</span>
+                <h4>4. Khai báo chuyển đi</h4>
+                <p>Ghi nhận một nhân khẩu chuyển đi khỏi địa bàn quản lý và kết thúc cư trú tại hộ hiện tại.</p>
+                <ul>
+                  <li><strong>Điều khiển:</strong> <code>chonNgay</code> (ngày chuyển), <code>hopMoTa</code> (có placeholder gợi ý qua <code>EM_SETCUEBANNER</code>), <code>NutLuu</code> / <code>NutHuy</code>.</li>
+                  <li><strong>Xử lý Transaction:</strong> đổi <code>TrangThai = N'Đã chuyển đi'</code> → đóng <code>NgayKetThuc</code> → nếu là chủ hộ ở 1 mình thì hộ chuyển <code>Đã chuyển đi</code> → ghi lịch sử <code>Chuyển đi</code>.</li>
+                  <li><strong>Trigger bảo vệ:</strong> <code>trg_NhanKhau_ChanBaoTuChuHo</code> chặn nếu là chủ hộ mà hộ vẫn còn người phụ thuộc.</li>
+                  <li><strong>Phím tắt:</strong> <span class="kbd">Alt+N</span> ngày chuyển · <span class="kbd">Alt+G</span> ghi chú · <span class="kbd">Enter</span>/<span class="kbd">Alt+L</span> Lưu · <span class="kbd">Esc</span>/<span class="kbd">Alt+H</span> Hủy.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="slide-item">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/20_BaoTu.png" alt="Slide 5: frmBaoTu – Hộp thoại Báo tử (ảnh chụp thật từ Windows)" />
+              </div>
+              <div class="slide-info">
+                <span class="badge badge-accent">Nghiệp vụ 4 · frmBaoTu</span>
+                <h4>5. Khai báo báo tử</h4>
+                <p>Ghi nhận ngày mất cho một nhân khẩu và cập nhật lịch sử biến động.</p>
+                <ul>
+                  <li><strong>Điều khiển:</strong> <code>chonNgayMat</code> (DateTimePicker, cho phép hôm nay hoặc quá khứ), <code>NutLuu</code> / <code>NutHuy</code>.</li>
+                  <li><strong>Luồng gọi:</strong> <code>DieuLeNhanKhau.BaoTu</code> → <code>Soat.BoTuTrigger</code> → <code>KhoNhanKhau.BaoTu</code>.</li>
+                  <li><strong>Ràng buộc:</strong> kiểm tra <code>NgayMat &gt;= NgaySinh</code> (CHECK), không ở tương lai; trigger chặn báo tử chủ hộ khi hộ còn người phụ thuộc.</li>
+                  <li><strong>Phím tắt:</strong> <span class="kbd">Alt+N</span> ngày mất · <span class="kbd">Enter</span>/<span class="kbd">Alt+L</span> Lưu · <span class="kbd">Esc</span>/<span class="kbd">Alt+H</span> Hủy.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="slide-item">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/14_LichSu.png" alt="Slide 6: frmLichSu – Lịch sử biến động cư trú" />
+              </div>
+              <div class="slide-info">
+                <span class="badge badge-info">Tra cứu · frmLichSu</span>
+                <h4>6. Lịch sử biến động cư trú</h4>
+                <p>Chứng minh toàn bộ nghiệp vụ biến động đều được tự động lưu vết trong <code>tblLichSuBienDong</code>.</p>
+                <ul>
+                  <li><strong>Cột hiển thị:</strong> Họ tên, Loại biến động, Ngày biến động, Mô tả, Người thực hiện (<code>TenNhanVien</code>).</li>
+                  <li><strong>Đặc điểm code:</strong> <code>luoi.AutoGenerateColumns = false</code>; nạp qua <code>DieuLeHeThong.LichSuDanhSach()</code> khi mở form hoặc bấm <em>Làm mới</em>.</li>
+                  <li><strong>Vai trò bảo vệ:</strong> sau khi demo Tách/Nhập/Chuyển đi/Báo tử, mở ngay màn hình này để đối chiếu kết quả vừa lưu.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="slide-item">
+              <div class="slide-media">
+                <img src="../assets/img/d09/ManHinh/16_BaoCao.png" alt="Slide 7: frmBaoCao – Xem báo cáo Crystal Reports" />
+              </div>
+              <div class="slide-info">
+                <span class="badge">Báo cáo · frmBaoCao</span>
+                <h4>7. Báo cáo Crystal Reports</h4>
+                <p>Trình xem báo cáo chung của chương trình, bao gồm mẫu <code>BienDongToDanPho.rpt</code> do Phạm Đức Long phụ trách.</p>
+                <ul>
+                  <li><strong>Nội dung báo cáo:</strong> thống kê các biến động (Tách hộ, Nhập hộ, Chuyển đi, Báo tử, Khai sinh…) của một tổ dân phố theo khoảng thời gian.</li>
+                  <li><strong>Công nghệ:</strong> SAP Crystal Reports tích hợp <code>CrystalReportViewer</code> ngay trong Windows Forms.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="slide-thumbs" aria-label="Chọn nhanh slide">
+            <button class="slide-pill active" type="button">1. frmHoKhau</button>
+            <button class="slide-pill" type="button">2. frmTachHo</button>
+            <button class="slide-pill" type="button">3. frmNhapHo</button>
+            <button class="slide-pill" type="button">4. frmChuyenDi</button>
+            <button class="slide-pill" type="button">5. frmBaoTu</button>
+            <button class="slide-pill" type="button">6. frmLichSu</button>
+            <button class="slide-pill" type="button">7. frmBaoCao</button>
+          </div>
+        </div>
+
+        <details class="module" open>
+          <summary>Bảng phím tắt thực tế trong bản <code>IT09_PhamDucLong_N09_D09</code></summary>
+          <div class="module-body">
+            <div class="table-wrap" style="margin:0;">
+              <table>
+                <thead>
+                  <tr><th>Form</th><th>Enter / Esc</th><th>Phím Alt + chữ gạch chân (Mnemonic)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>frmDangNhap</code></td>
+                    <td><span class="kbd">Enter</span> Đăng nhập</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmTachHo</code></td>
+                    <td><span class="kbd">Enter</span> Lưu · <span class="kbd">Esc</span> Hủy</td>
+                    <td><span class="kbd">Alt+T</span> Tổ dân phố · <span class="kbd">Alt+N</span> Ngày tách · <span class="kbd">Alt+L</span> Lưu · <span class="kbd">Alt+H</span> Hủy</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmNhapHo</code></td>
+                    <td><span class="kbd">Enter</span> Lưu · <span class="kbd">Esc</span> Hủy</td>
+                    <td><span class="kbd">Alt+K</span> Hộ đích · <span class="kbd">Alt+Q</span> Quan hệ · <span class="kbd">Alt+N</span> Ngày nhập · <span class="kbd">Alt+L</span> Lưu · <span class="kbd">Alt+H</span> Hủy</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmChuyenDi</code></td>
+                    <td><span class="kbd">Enter</span> Lưu · <span class="kbd">Esc</span> Hủy</td>
+                    <td><span class="kbd">Alt+N</span> Ngày chuyển đi · <span class="kbd">Alt+G</span> Ghi chú · <span class="kbd">Alt+L</span> Lưu · <span class="kbd">Alt+H</span> Hủy</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmBaoTu</code></td>
+                    <td><span class="kbd">Enter</span> Lưu · <span class="kbd">Esc</span> Hủy</td>
+                    <td><span class="kbd">Alt+N</span> Ngày mất · <span class="kbd">Alt+L</span> Lưu · <span class="kbd">Alt+H</span> Hủy</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmKhaiSinh</code></td>
+                    <td><span class="kbd">Enter</span> Lưu · <span class="kbd">Esc</span> Hủy</td>
+                    <td><span class="kbd">Alt+T</span> Họ tên · <span class="kbd">Alt+N</span> Ngày sinh · <span class="kbd">Alt+G</span> Giới tính · <span class="kbd">Alt+C</span> CCCD · <span class="kbd">Alt+Q</span> Quan hệ · <span class="kbd">Alt+L</span> Lưu · <span class="kbd">Alt+H</span> Hủy</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:10px 0 0;font-size:13px;color:var(--text-muted);">Lưu ý: bản D09 hiện chưa gắn <code>ShortcutKeys</code> dạng <code>Ctrl+...</code> / <code>F2</code> / <code>F5</code> trên <code>frmChinh</code>, <code>frmHoKhau</code> và <code>frmLichSu</code>.</p>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary>Bảng điều khiển &amp; ràng buộc chi tiết của 4 hộp thoại biến động</summary>
+          <div class="module-body">
+            <div class="table-wrap" style="margin:0;">
+              <table>
+                <thead>
+                  <tr><th>Form</th><th>Điều khiển chính</th><th>Chức năng &amp; Ràng buộc kiểm tra</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>frmTachHo</code></td>
+                    <td><code>hopToDanPho</code>, <code>chonNgay</code>, <code>NutLuu</code>, <code>NutHuy</code></td>
+                    <td>Tách thành viên <code>_pt</code> lập hộ mới. Kiểm tra tuổi ≥ 18 (<code>65303</code>), ngày ≤ hôm nay (<code>65305</code>), ngày ≥ ngày vào hộ (<code>65306</code>), chủ hộ hợp lệ (<code>65307</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmNhapHo</code></td>
+                    <td><code>hopHoDich</code>, <code>hopQuanHe</code>, <code>chonNgay</code>, <code>NutLuu</code>, <code>NutHuy</code></td>
+                    <td>Nhập hộ nguồn <code>_hoNguon</code> vào hộ đích đang hoạt động. Thành viên sang hộ đích (quan hệ <em>Khác</em>), chủ hộ cũ theo <code>hopQuanHe</code>, hộ cũ <code>Đã giải thể</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmChuyenDi</code></td>
+                    <td><code>chonNgay</code>, <code>hopMoTa</code> (có gợi ý), <code>NutLuu</code>, <code>NutHuy</code></td>
+                    <td>Cập nhật <code>Đã chuyển đi</code>, đóng <code>NgayKetThuc</code>. Trigger chặn nếu là chủ hộ còn thành viên.</td>
+                  </tr>
+                  <tr>
+                    <td><code>frmBaoTu</code></td>
+                    <td><code>chonNgayMat</code>, <code>NutLuu</code>, <code>NutHuy</code></td>
+                    <td>Cập nhật <code>Đã mất</code> + <code>NgayMat</code>, ghi lịch sử <code>Báo tử</code>. Trigger chặn báo tử chủ hộ khi hộ còn thành viên.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary>Xem thêm các màn hình liên quan &amp; 3 sơ đồ thiết kế (Bản D09)</summary>
+          <div class="module-body">
+            <div class="gallery-grid">
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/01_DangNhap.png" alt="Đăng nhập" loading="lazy" /><figcaption class="figure-caption"><code>frmDangNhap</code> – Đăng nhập</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/02_TrangChu.png" alt="Trang chủ" loading="lazy" /><figcaption class="figure-caption"><code>frmChinh</code> – Màn hình chính</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/07_NhanKhau.png" alt="Nhân khẩu" loading="lazy" /><figcaption class="figure-caption"><code>frmNhanKhau</code> – Danh sách nhân khẩu</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/10_DangKyHoMoi.png" alt="Đăng ký hộ mới" loading="lazy" /><figcaption class="figure-caption"><code>frmDangKyHoMoi</code> – Đăng ký hộ mới</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/11_KhaiSinh.png" alt="Khai sinh" loading="lazy" /><figcaption class="figure-caption"><code>frmKhaiSinh</code> – Khai sinh</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/12_ThemThanhVien.png" alt="Thêm thành viên" loading="lazy" /><figcaption class="figure-caption"><code>frmThemPhuThuoc</code> – Thêm thành viên</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/ManHinh/15_ThongKe.png" alt="Thống kê" loading="lazy" /><figcaption class="figure-caption"><code>frmThongKe</code> – Thống kê</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/SoDo/SoDo_ChucNang.png" alt="Sơ đồ chức năng" loading="lazy" /><figcaption class="figure-caption">Sơ đồ chức năng (BFD)</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/SoDo/SoDo_UseCase.png" alt="Sơ đồ Use-Case" loading="lazy" /><figcaption class="figure-caption">Sơ đồ Use-Case</figcaption></figure>
+              <figure class="figure-card"><img src="../assets/img/d09/SoDo/SoDo_CSDL.png" alt="Sơ đồ CSDL" loading="lazy" /><figcaption class="figure-caption">Sơ đồ CSDL <code>QuanLyHoKhau_N09</code></figcaption></figure>
+            </div>
+          </div>
+        </details>
+
+        <!-- MỤC 3 -->
+        <h2 id="muc-3">3. Khi bị hỏi random luồng chạy của 1 button (ví dụ nút Lưu)</h2>
+        <p>Luôn trả lời theo đúng 5 chặng: <code>GUI (NutLuu_Click → Luu) → BUS (DieuLe* + Soat.BoTuTrigger) → DAL (Kho* + Ket.ThucThi) → SQL SP (Transaction + Trigger) → Phản hồi UI</code>. Xem đầy đủ <strong>tất cả các nút &amp; bảng mã lỗi 65101–65314</strong> tại <a href="luong-xu-ly.html"><strong>Luồng xử lý các nút (D09) →</strong></a></p>
+
+        <details class="module" open>
+          <summary>Ví dụ A · Nút <code>NutLuu</code> trong <code>frmTachHo.cs</code> (chỉ 39 dòng, rất dễ trình bày) <span class="badge">Ưu tiên</span></summary>
+          <div class="module-body">
+            <ol>
+              <li><strong>GUI – <code>frmTachHo.NutLuu_Click</code> → <code>Luu()</code></strong> (<code>GUI/frmTachHo.cs</code>):
+                <ul>
+                  <li>Lấy tổ dân phố mới được chọn từ <code>hopToDanPho.SelectedItem</code> ép sang <code>(ToDanPho)</code>; nếu <code>null</code> thì báo <code>"Hãy chọn tổ dân phố."</code> và <code>return</code>.</li>
+                  <li>Gọi <code>DieuLeHoKhau.TachHo(_pt.MaPhuThuoc, to.MaToDanPho, chonNgay.Value.Date, ChuongTrinh.NguoiDangNhap.MaNhanVien)</code>.</li>
+                </ul>
+              </li>
+              <li><strong>BUS – <code>DieuLeHoKhau.TachHo</code></strong> (<code>BUS/DieuLeHoKhau.cs</code>):
+                <ul>
+                  <li>Gọi <code>KhongOTuongLai(ngayTach, "Ngày tách hộ")</code> — nếu lớn hơn <code>DateTime.Today</code> thì ném <code>LoiDieuLe</code>.</li>
+                  <li>Bọc lời gọi DAL trong <code>Soat.BoTuTrigger(() =&gt; KhoHoKhau.TachHo(...))</code> để tự động bắt <code>SqlException</code> (mã <code>653xx</code>) và dịch sang <code>LoiDieuLe</code> thân thiện.</li>
+                </ul>
+              </li>
+              <li><strong>DAL – <code>KhoHoKhau.TachHo</code></strong> (<code>DAL/KhoHoKhau.cs</code>):
+                <ul>
+                  <li>Tạo <code>SqlParameter("@MaHoKhauMoi", SqlDbType.Int) { Direction = ParameterDirection.Output }</code>.</li>
+                  <li>Gọi <code>Ket.ThucThi("sp_NghiepVu_TachHo", ...)</code> truyền <code>@MaPhuThuoc</code>, <code>@MaToDanPhoMoi</code>, <code>@NgayTach</code>, <code>@MaNhanVien</code> và <code>@MaHoKhauMoi</code> (OUTPUT).</li>
+                  <li>Trả về <code>(int)ra.Value</code> (mã hộ khẩu mới).</li>
+                </ul>
+              </li>
+              <li><strong>SQL Server – <code>dbo.sp_NghiepVu_TachHo</code></strong> (<code>03_CSDL/08_SP_NghiepVu.sql</code>):
+                <ul>
+                  <li>Tìm người phụ thuộc đang hoạt động (<code>NgayKetThuc IS NULL</code>), không có → <code>THROW 65301</code>.</li>
+                  <li>Tính tuổi tròn tại <code>@NgayTach</code>: nếu <code>&lt; 18</code> → <code>THROW 65303</code> (Luật Cư trú 2020).</li>
+                  <li>Kiểm tra tổ dân phố mới (<code>65304</code>), ngày không ở tương lai (<code>65305</code>), ngày tách ≥ ngày vào hộ (<code>65306</code>), hàm <code>dbo.fn_KiemTraChuHoHopLe(@MaNhanKhau)</code> (<code>65307</code>).</li>
+                  <li>Mở <code>BEGIN TRANSACTION</code> thực hiện 3 lệnh:
+                    <br />(1) <code>UPDATE tblNguoiPhuThuoc SET NgayKetThuc = @NgayTach WHERE MaPhuThuoc = @MaPhuThuoc</code>
+                    <br />(2) <code>INSERT INTO tblHoKhau (MaChuHo, MaToDanPho, NgayDangKy)</code> → lấy <code>@MaHoKhauMoi = SCOPE_IDENTITY()</code>
+                    <br />(3) <code>INSERT INTO tblLichSuBienDong</code> với <code>LoaiBienDong = N'Tách hộ'</code>
+                  </li>
+                  <li><code>COMMIT TRANSACTION</code>; nếu lỗi → <code>ROLLBACK TRANSACTION</code> rồi <code>THROW</code> về C#.</li>
+                </ul>
+              </li>
+              <li><strong>Phản hồi UI:</strong> thành công → đặt <code>DialogResult = DialogResult.OK; Close();</code>. Lỗi → bắt <code>catch (LoiDieuLe ex)</code> hiện <code>MessageBox.Show(ex.Message, "Không lưu được", ...)</code>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary>Ví dụ B · Nút <code>NutLuu</code> trong <code>frmBaoTu.cs</code> (chỉ 34 dòng)</summary>
+          <div class="module-body">
+            <ol>
+              <li><strong>GUI – <code>frmBaoTu.NutLuu_Click</code> → <code>Luu()</code>:</strong> gọi <code>DieuLeNhanKhau.BaoTu(_nk.MaNhanKhau, chonNgayMat.Value.Date, ChuongTrinh.NguoiDangNhap.MaNhanVien)</code>.</li>
+              <li><strong>BUS – <code>DieuLeNhanKhau.BaoTu</code>:</strong> kiểm tra <code>Soat.NgayTrongQuaKhu(ngayMat.AddDays(-1), "Ngày mất")</code> (cho phép hôm nay), rồi gọi <code>Soat.BoTuTrigger(() =&gt; KhoNhanKhau.BaoTu(...))</code>.</li>
+              <li><strong>DAL – <code>KhoNhanKhau.BaoTu</code>:</strong> gọi SP báo tử qua <code>Ket.ThucThi(...)</code> bằng <code>SqlParameter</code>.</li>
+              <li><strong>SQL Server &amp; Trigger:</strong> trigger <code>trg_NhanKhau_ChanBaoTuChuHo</code> chặn nếu đây là chủ hộ còn người phụ thuộc; hợp lệ thì cập nhật <code>TrangThai = N'Đã mất'</code>, <code>NgayMat</code> và ghi dòng <code>Báo tử</code> vào <code>tblLichSuBienDong</code>.</li>
+              <li><strong>Phản hồi UI:</strong> thành công → <code>DialogResult = DialogResult.OK; Close();</code>; lỗi → <code>MessageBox</code> hiển thị nguyên văn <code>ex.Message</code>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary>Bảng tra nhanh các button còn lại trong bản <code>IT09_PhamDucLong_N09_D09</code></summary>
+          <div class="module-body">
+            <div class="table-wrap" style="margin:0;">
+              <table>
+                <thead>
+                  <tr><th>Form</th><th>Event</th><th>BUS → DAL</th><th>Stored Procedure</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>frmNhapHo</code></td><td><code>NutLuu_Click</code></td><td><code>DieuLeHoKhau.NhapHo</code> → <code>KhoHoKhau.NhapHo</code></td><td><code>sp_NghiepVu_NhapHo</code></td></tr>
+                  <tr><td><code>frmChuyenDi</code></td><td><code>NutLuu_Click</code></td><td><code>DieuLeHoKhau.ChuyenDi</code> → <code>KhoHoKhau.ChuyenDi</code></td><td><code>sp_NghiepVu_ChuyenDi</code></td></tr>
+                  <tr><td><code>frmLichSu</code></td><td><code>FrmLichSu_Load</code> / <code>NutLamMoi_Click</code></td><td><code>DieuLeHeThong.LichSuDanhSach()</code></td><td>Lấy danh sách <code>tblLichSuBienDong</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- MỤC 4 -->
+        <h2 id="muc-4">4. Code thêm trường mới, liên kết đến 1 trường của 1 bảng trong CSDL</h2>
+        <p>
+          Trong bản <code>IT09_PhamDucLong_N09_D09</code>, bảng <code>tblLichSuBienDong</code> hiện chỉ có <code>MaNhanKhau</code> (FK) và <code>MaNhanVien</code> (FK) — <strong>chưa có <code>MaToDanPho</code></strong>.
+          Vì vậy ví dụ hay và hợp lý nhất là: <em>Thêm cột <code>MaToDanPho</code> vào <code>tblLichSuBienDong</code>, liên kết khóa ngoại đến <code>tblToDanPho(MaToDanPho)</code></em>.
+        </p>
+
+        <h3>Bước 1 · Sửa bảng SQL &amp; tạo khóa ngoại</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Chạy trong SSMS (và sửa 03_CSDL/02_Bang.sql)</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>USE QuanLyHoKhau_N09;
+GO
+ALTER TABLE dbo.tblLichSuBienDong
+ADD MaToDanPho INT NULL
+    CONSTRAINT FK_LichSuBienDong_ToDanPho
+    REFERENCES dbo.tblToDanPho (MaToDanPho);
+GO</pre>
+        </div>
+
+        <h3>Bước 2 · Cập nhật SP ghi (<code>08_SP_NghiepVu.sql</code>) và SP đọc (<code>09_SP_HeThong_ThongKe.sql</code>)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Trong sp_NghiepVu_TachHo (08_SP_NghiepVu.sql)</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>-- Thêm cột MaToDanPho và truyền @MaToDanPhoMoi:
+INSERT INTO dbo.tblLichSuBienDong (MaNhanKhau, LoaiBienDong, NgayBienDong, MoTa, MaNhanVien, MaToDanPho)
+VALUES (@MaNhanKhau, N'Tách hộ', @NgayTach,
+        N'Tách hộ, lập hộ khẩu mới số ' + CAST(@MaHoKhauMoi AS NVARCHAR(20)),
+        @MaNhanVien, @MaToDanPhoMoi);</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Trong SP lấy danh sách lịch sử (09_SP_HeThong_ThongKe.sql)</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>-- Thêm cột và LEFT JOIN bảng cha để hiển thị tên dễ đọc:
+SELECT ls.MaBienDong, ls.MaNhanKhau, nk.HoTen, ls.LoaiBienDong,
+       ls.NgayBienDong, ls.MoTa, nv.HoTen AS TenNhanVien,
+       ls.MaToDanPho, t.TenToDanPho
+FROM dbo.tblLichSuBienDong ls
+JOIN dbo.tblNhanKhau nk ON nk.MaNhanKhau = ls.MaNhanKhau
+JOIN dbo.tblNhanVien nv ON nv.MaNhanVien = ls.MaNhanVien
+LEFT JOIN dbo.tblToDanPho t ON t.MaToDanPho = ls.MaToDanPho
+ORDER BY ls.NgayBienDong DESC, ls.MaBienDong DESC;</pre>
+        </div>
+
+        <h3>Bước 3 · Thêm thuộc tính vào <code>DTO/ThucThe.cs</code></h3>
+        <p>Vì bản này dùng <code>BoAnhXa.ThanhDanhSach&lt;T&gt;</code> và attribute <code>[Cot(...)]</code>, bạn chỉ cần thêm thuộc tính trùng tên cột SQL:</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>04_Chuong_Trinh/QuanLyHoKhau/DTO/ThucThe.cs → class LichSuBienDong</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>public int? MaToDanPho { get; set; }
+[Cot("Tổ dân phố", doRong: 140)]
+public string TenToDanPho { get; set; }</pre>
+        </div>
+
+        <h3>Bước 4 · Truyền tham số ở DAL (nếu SP nhận tham số mới)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>04_Chuong_Trinh/QuanLyHoKhau/DAL/KhoHoKhau.cs</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>// Ở TachHo đã có sẵn tham số @MaToDanPhoMoi!
+// Nếu bạn tự thêm 1 tham số mới (vd @MaToDanPho):
+c.Parameters.AddWithValue("@MaToDanPho", (object)maToDanPho ?? DBNull.Value);</pre>
+        </div>
+
+        <h3>Bước 5 · Kiểm tra hợp lệ ở BUS (nếu là ô nhập từ người dùng)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>04_Chuong_Trinh/QuanLyHoKhau/BUS/DieuLeHoKhau.cs</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>if (maToDanPho &lt;= 0)
+    throw new LoiDieuLe("Hãy chọn tổ dân phố hợp lệ.");</pre>
+        </div>
+
+        <h3>Bước 6 · Hiển thị / Chọn trên Form (GUI)</h3>
+        <ul>
+          <li><strong>Với <code>frmLichSu</code>:</strong> vì <code>luoi.AutoGenerateColumns = false;</code>, bạn mở <code>frmLichSu.Designer.cs</code> (hoặc <em>Edit Columns</em> trong Visual Studio Designer) và thêm cột có <code>DataPropertyName = "TenToDanPho"</code>, <code>HeaderText = "Tổ dân phố"</code>.</li>
+          <li><strong>Nếu thêm ô chọn khóa ngoại trên form nhập (ví dụ <code>frmTachHo</code>):</strong> kéo 1 <code>ComboBox</code> (như <code>hopToDanPho</code> đã có sẵn trong <code>frmTachHo.cs</code>), nạp danh sách bằng:
+            <div class="code-block">
+              <div class="code-header">
+                <span>Cách nạp ComboBox đúng chuẩn của bản QuanLyHoKhau</span>
+                <button class="copy-btn" type="button">Sao chép</button>
+              </div>
+              <pre>foreach (var t in DieuLeDiaBan.DanhSachToDanPho()) hopToDanPho.Items.Add(t);
+if (hopToDanPho.Items.Count &gt; 0) hopToDanPho.SelectedIndex = 0;
+// Khi Lưu:
+var to = (ToDanPho)hopToDanPho.SelectedItem;
+int maTo = to.MaToDanPho;</pre>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout accent">
+          <strong>Tóm gọn khi vấn đáp</strong>
+          Dù thầy/cô yêu cầu thêm bất kỳ trường khóa ngoại nào (vd: <code>MaHoKhau</code> → <code>tblHoKhau</code>, <code>MaPhuong</code> → <code>tblPhuong</code>), chỉ cần nhớ đúng 6 điểm chạm: <code>02_Bang.sql (REFERENCES)</code> → <code>SP INSERT/SELECT</code> → <code>DTO/ThucThe.cs</code> → <code>DAL/Kho*.cs</code> → <code>BUS/DieuLe*.cs</code> → <code>GUI (ComboBox / cột lưới)</code>.
+        </div>
+
+        <div class="pager">
+          <a href="quy-trinh.html"><small>← Trang trước</small><strong>Quy trình &amp; Phân công</strong></a>
+          <a class="next" href="chuong-trinh.html"><small>Trang tiếp →</small><strong>Chương trình (WinForms)</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Phụ lục bảo vệ cá nhân – Phạm Đức Long (bản IT09_PhamDucLong_N09_D09)</span>
+        <span>Nguồn: <code>03_CSDL/02_Bang.sql</code>, <code>08_SP_NghiepVu.sql</code>, <code>QuanLyHoKhau/</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/slide.js"></script>
+</body>
+</html>

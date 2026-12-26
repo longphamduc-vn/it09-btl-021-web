@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Báo cáo &amp; Sơ đồ – IT09.BTL.021</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="bao-cao" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Báo cáo &amp; Sơ đồ</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">03_Bao_Cao/images/ · SAP Crystal Reports (Push mode)</span>
+          <h1>Báo cáo Crystal Reports, Sơ đồ &amp; Giao diện thật</h1>
+          <p>Nhấn vào bất kỳ hình nào để phóng to. Tất cả ảnh được phục vụ trực tiếp từ thư mục <code>03_Bao_Cao/images/</code> qua <code>server.py</code>.</p>
+        </div>
+
+        <h2 id="danh-sach-bc">1. 5 mẫu báo cáo Crystal Reports (Q1–Q6)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Câu hỏi</th>
+                <th>Nội dung thống kê</th>
+                <th>Mẫu .rpt / Form</th>
+                <th>Phụ trách</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Q1</td><td>Số tổ, số hộ, số nhân khẩu của từng phường</td><td><code>TongHopPhuong.rpt</code>, <code>frmThongKe</code></td><td>Nam</td></tr>
+              <tr><td>Q2</td><td>Số hộ, số nhân khẩu của từng tổ trong một phường</td><td><code>frmThongKe</code></td><td>Nam</td></tr>
+              <tr><td>Q3</td><td>Danh sách tổ của một phường kèm CSKV, tổ trưởng</td><td><code>DanhSachToDanPho.rpt</code></td><td>Khởi</td></tr>
+              <tr><td>Q4</td><td>Thông tin cư trú của một hộ (chủ hộ, thành viên, quan hệ)</td><td><code>PhieuCuTruHo.rpt</code></td><td>LHLong</td></tr>
+              <tr><td>Q5</td><td>Biến động của một tổ trong khoảng thời gian (khổ ngang)</td><td><code>BienDongToDanPho.rpt</code></td><td>PĐLong</td></tr>
+              <tr><td>Q6</td><td>Danh sách nhân viên và các tổ CSKV đang phụ trách</td><td><code>DanhSachNhanVien.rpt</code></td><td>Khang</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="figure-card">
+            <img src="../assets/img/project/bc_TongHopPhuong.png" alt="Báo cáo Tổng hợp phường" loading="lazy" />
+            <figcaption class="figure-caption"><code>TongHopPhuong.rpt</code> (Q1)</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/bc_DanhSachToDanPho.png" alt="Báo cáo Danh sách tổ dân phố" loading="lazy" />
+            <figcaption class="figure-caption"><code>DanhSachToDanPho.rpt</code> (Q3)</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/bc_PhieuCuTruHo.png" alt="Phiếu cư trú hộ" loading="lazy" />
+            <figcaption class="figure-caption"><code>PhieuCuTruHo.rpt</code> (Q4)</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/bc_BienDongToDanPho.png" alt="Biến động tổ dân phố" loading="lazy" />
+            <figcaption class="figure-caption"><code>BienDongToDanPho.rpt</code> (Q5)</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/bc_DanhSachNhanVien.png" alt="Danh sách nhân viên" loading="lazy" />
+            <figcaption class="figure-caption"><code>DanhSachNhanVien.rpt</code> (Q6)</figcaption>
+          </figure>
+        </div>
+
+        <h2 id="so-do">2. Sơ đồ thiết kế (ERD, Activity, Sequence)</h2>
+        <figure class="figure-card">
+          <img src="../assets/img/project/erd.png" alt="Sơ đồ ERD cơ sở dữ liệu QuanLyNhanKhau_N9" loading="lazy" />
+          <figcaption class="figure-caption">Sơ đồ thực thể – liên kết (ERD) của CSDL <code>QuanLyNhanKhau_N9</code> (8 bảng, xuất từ PlantUML).</figcaption>
+        </figure>
+        <div class="gallery-grid">
+          <figure class="figure-card">
+            <img src="../assets/img/project/activity_tachho.png" alt="Activity Diagram Tách hộ" loading="lazy" />
+            <figcaption class="figure-caption">Biểu đồ hoạt động: Nghiệp vụ Tách hộ (RB12, RB19)</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/sequence_baotu.png" alt="Sequence Diagram Báo tử" loading="lazy" />
+            <figcaption class="figure-caption">Biểu đồ tuần tự: Nghiệp vụ Báo tử (RB11, RB15)</figcaption>
+          </figure>
+        </div>
+
+        <h2 id="man-hinh">3. Một số màn hình tiêu biểu của chương trình</h2>
+        <div class="gallery-grid">
+          <figure class="figure-card">
+            <img src="../assets/img/project/ct_01_DangNhap.png" alt="Form đăng nhập" loading="lazy" />
+            <figcaption class="figure-caption"><code>frmDangNhap</code> – Đăng nhập</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/ct_02_ManHinhChinh.png" alt="Màn hình chính" loading="lazy" />
+            <figcaption class="figure-caption"><code>frmChinh</code> – Tổng quan &amp; Menu MDI</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/ct_10_NhanKhau.png" alt="Form nhân khẩu" loading="lazy" />
+            <figcaption class="figure-caption"><code>frmNhanKhau</code> – Danh sách nhân khẩu</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/ct_15_HoKhau.png" alt="Form hộ khẩu" loading="lazy" />
+            <figcaption class="figure-caption"><code>frmHoKhau</code> – Quản lý hộ &amp; biến động</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/ct_19_TachHo.png" alt="Form tách hộ" loading="lazy" />
+            <figcaption class="figure-caption"><code>frmTachHo</code> – Nghiệp vụ tách hộ</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/img/project/ct_25_TimKiem.png" alt="Form tìm kiếm" loading="lazy" />
+            <figcaption class="figure-caption"><code>frmTimKiem</code> – Tìm kiếm nâng cao</figcaption>
+          </figure>
+        </div>
+
+        <div class="pager">
+          <a href="chuong-trinh.html"><small>← Trang trước</small><strong>Chương trình (WinForms)</strong></a>
+          <a class="next" href="kiem-thu.html"><small>Trang tiếp →</small><strong>Kiểm thử &amp; Nộp bài</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Chuyên đề 5: Báo cáo Crystal Reports &amp; Sơ đồ</span>
+        <span>Nguồn ảnh: <code>03_Bao_Cao/images/</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

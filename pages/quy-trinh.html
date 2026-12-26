@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quy trình &amp; Phân công – IT09.BTL.021</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="quy-trinh" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Quy trình &amp; Phân công</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">00_Quan_Ly/WORKFLOW_LAM_BTL.md &amp; DAC_TA_CHUNG.md</span>
+          <h1>Quy trình 7 bước &amp; Phân công Nhóm 9</h1>
+          <p>Nhóm 9 – Lớp CNT223 · Đề tài: Quản lý nhân khẩu của một quận (Đề 09) · GVHD: ThS. Bùi Văn Công.</p>
+        </div>
+
+        <div class="callout accent">
+          <strong>Mốc thời gian nộp bài (từ LMS)</strong>
+          • <strong>Hạn 1 – 08/12/2026 (17:00):</strong> Đại diện nhóm nộp Bảng phân công nhiệm vụ + Kế hoạch thực hiện.<br />
+          • <strong>Hạn 2 – 09/12/2026 (17:00):</strong> Từng cá nhân nộp Báo cáo chung (PDF) + Sản phẩm riêng chạy được độc lập (ghép được thành sản phẩm chung).
+        </div>
+
+        <h2 id="quy-trinh">Quy trình thực hiện BTL (7 bước)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bước</th>
+                <th>Nội dung công việc</th>
+                <th>Sản phẩm đầu ra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>0</strong></td>
+                <td>Chuẩn bị môi trường (VS 2022, SQL Server, Crystal Reports Runtime), chốt đặc tả chung &amp; phân công.</td>
+                <td><code>DAC_TA_CHUNG.md</code>, bảng phân công</td>
+              </tr>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Khảo sát, xác định yêu cầu, phạm vi (thường trú; ngoài phạm vi: tạm trú, tạm vắng) và tác nhân.</td>
+                <td>Chương 1 báo cáo</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Phân tích hệ thống: sơ đồ ngữ cảnh, BFD, use-case, đặc tả nghiệp vụ (giả mã Tách hộ, bảng quyết định Báo tử).</td>
+                <td>Mục 2.1–2.4 &amp; sơ đồ PlantUML/TikZ</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Thiết kế CSDL: ERD, lược đồ quan hệ 3NF, bảng cấu trúc vật lý, 19 ràng buộc toàn vẹn RB01–RB19.</td>
+                <td>Mục 2.5 &amp; <code>erd.png</code></td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Cài đặt SQL Server: script tạo 8 bảng, 2 view, 1 hàm, 51 SP, 3 trigger, dữ liệu mẫu &amp; script kiểm thử.</td>
+                <td><code>04_CSDL/</code> (chạy qua <code>ChayTatCa.cmd</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>Lập trình ứng dụng Windows Forms 4 tầng (DTO/DAL/BUS/GUI), phím tắt, kiểm tra nhập liệu &amp; phân quyền.</td>
+                <td><code>05_Chuong_Trinh/QuanLyNhanKhau.sln</code></td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td>Thiết kế 5 mẫu Crystal Reports (Push mode) và tích hợp xem báo cáo qua <code>frmBaoCao</code>.</td>
+                <td><code>BaoCao/*.rpt</code></td>
+              </tr>
+              <tr>
+                <td><strong>7</strong></td>
+                <td>Kiểm thử CSDL (28 ca), BUS (45 ca), chụp ảnh UI (35 ảnh), hoàn thiện báo cáo PDF và đóng gói ZIP.</td>
+                <td>Báo cáo PDF + ZIP (bỏ <code>bin/obj/.vs</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="phan-cong">Bảng phân công Nhóm 9 (chia dọc theo phân hệ)</h2>
+        <p>Mỗi thành viên phụ trách trọn vẹn một phân hệ từ phân tích, CSDL, giao diện đến báo cáo và kiểm thử, đảm bảo chạy độc lập và ghép không xung đột.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành viên</th>
+                <th>Phân hệ</th>
+                <th>Bảng SQL &amp; Mã lỗi THROW</th>
+                <th>Form &amp; Báo cáo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lê Văn Khang</strong><br /><span class="badge">Nhóm trưởng</span></td>
+                <td>Hệ thống &amp; dùng chung</td>
+                <td><code>tblNhanVien</code><br />THROW <code>51xxx</code></td>
+                <td><code>frmDangNhap</code>, <code>frmChinh</code>, <code>frmDoiMatKhau</code>, <code>frmNhanVien</code>, <code>frmSuaNhanVien</code> · <code>DanhSachNhanVien.rpt</code></td>
+              </tr>
+              <tr>
+                <td><strong>Lê Văn Khởi</strong></td>
+                <td>Địa bàn</td>
+                <td><code>tblPhuong</code>, <code>tblToDanPho</code><br />THROW <code>52xxx</code></td>
+                <td><code>frmPhuong</code>, <code>frmSuaPhuong</code>, <code>frmToDanPho</code>, <code>frmSuaToDanPho</code> · <code>DanhSachToDanPho.rpt</code></td>
+              </tr>
+              <tr>
+                <td><strong>Lưu Hoàng Long</strong></td>
+                <td>Nhân khẩu – hộ khẩu</td>
+                <td><code>tblNhanKhau</code>, <code>tblHoKhau</code>, <code>tblNguoiPhuThuoc</code><br />THROW <code>53xxx</code></td>
+                <td><code>frmNhanKhau</code>, <code>frmSuaNhanKhau</code>, <code>frmHoKhau</code>, <code>frmDangKyHoMoi</code>, <code>frmThemPhuThuoc</code>, <code>frmKhaiSinh</code> · <code>PhieuCuTruHo.rpt</code></td>
+              </tr>
+              <tr>
+                <td><strong>Phạm Đức Long</strong></td>
+                <td>Nghiệp vụ biến động</td>
+                <td><code>tblLichSuBienDong</code><br />THROW <code>54xxx</code></td>
+                <td><code>frmTachHo</code>, <code>frmNhapHo</code>, <code>frmChuyenDi</code>, <code>frmBaoTu</code>, <code>frmDoiChuHo</code>, <code>frmLichSu</code> · <code>BienDongToDanPho.rpt</code></td>
+              </tr>
+              <tr>
+                <td><strong>Nguyễn Thành Nam</strong></td>
+                <td>Tra cứu – báo cáo</td>
+                <td><code>tblQuanHe</code>, View &amp; Hàm<br />THROW <code>55xxx</code></td>
+                <td><code>frmQuanHe</code>, <code>frmTimKiem</code>, <code>frmThongKe</code>, <code>frmBaoCao</code> · <code>TongHopPhuong.rpt</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="bfd">Khung chức năng BFD (20 Use-case)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm chức năng</th>
+                <th>Các chức năng lá</th>
+                <th>Phụ trách</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Quản trị hệ thống</strong></td>
+                <td>1.1 Đăng nhập, đăng xuất · 1.2 Đổi mật khẩu · 1.3 Quản lý nhân viên</td>
+                <td>Khang</td>
+              </tr>
+              <tr>
+                <td><strong>2. Quản lý danh mục</strong></td>
+                <td>2.1 Cập nhật phường · 2.2 Cập nhật tổ dân phố · 2.3 Chỉ định CSKV, tổ trưởng · 2.4 Cập nhật danh mục quan hệ</td>
+                <td>Khởi (2.1–2.3), Nam (2.4)</td>
+              </tr>
+              <tr>
+                <td><strong>3. Quản lý nhân khẩu, hộ khẩu</strong></td>
+                <td>3.1 Cập nhật nhân khẩu · 3.2 Đăng ký hộ mới · 3.3 Nhập vào hộ · 3.4 Khai sinh</td>
+                <td>Lưu Hoàng Long</td>
+              </tr>
+              <tr>
+                <td><strong>4. Xử lý biến động</strong></td>
+                <td>4.1 Tách hộ · 4.2 Nhập hộ · 4.3 Chuyển đi · 4.4 Báo tử · 4.5 Đổi chủ hộ · 4.6 Xem lịch sử biến động</td>
+                <td>Phạm Đức Long</td>
+              </tr>
+              <tr>
+                <td><strong>5. Tra cứu, báo cáo</strong></td>
+                <td>5.1 Tìm kiếm nhân khẩu, hộ · 5.2 Thống kê · 5.3 In báo cáo</td>
+                <td>Nam</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <a href="kien-thuc.html"><small>← Trang trước</small><strong>Kiến thức môn học</strong></a>
+          <a class="next" href="csdl.html"><small>Trang tiếp →</small><strong>Cơ sở dữ liệu (SQL)</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Chuyên đề 2: Quy trình &amp; Phân công</span>
+        <span>Nguồn: <code>00_Quan_Ly/WORKFLOW_LAM_BTL.md</code>, <code>03_Bao_Cao/chapters/00_bia_phan_cong.tex</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

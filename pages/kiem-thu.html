@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiểm thử &amp; Nộp bài – IT09.BTL.021</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="kiem-thu" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Kiểm thử &amp; Nộp bài</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">04_CSDL/06_KiemThu/ &amp; 05_Chuong_Trinh/KiemThu/</span>
+          <h1>Kết quả kiểm thử, Tài khoản mẫu &amp; Checklist nộp bài</h1>
+          <p>Tổng hợp trạng thái kiểm thử mới nhất, tài khoản đăng nhập thử và danh sách kiểm tra lưu trên trình duyệt (<code>localStorage</code>).</p>
+        </div>
+
+        <h2 id="ket-qua">1. Kết quả kiểm thử gần nhất</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">28 / 28</div>
+            <div class="stat-label">CSDL (KT01–KT28, có ROLLBACK)</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-value">45 / 45</div>
+            <div class="stat-label">Nghiệp vụ BUS (NV01–NV45)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">35 ảnh</div>
+            <div class="stat-label">Chụp UI thật, 0 hộp lỗi bất ngờ</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-value">5 / 5</div>
+            <div class="stat-label">Mẫu <code>.rpt</code> xuất PDF thành công</div>
+          </div>
+        </div>
+
+        <div class="callout accent">
+          <strong>Lưu ý phần chưa tự động hóa</strong>
+          Thao tác trọn một nghiệp vụ <em>chỉ bằng bàn phím</em> chưa được kiểm thử tự động — mỗi thành viên cần tự thử trực tiếp trên máy trước khi nộp bài.
+          Sau khi chạy <code>KiemThu.exe nghiepvu</code> (ghi thật vào CSDL), nhớ chạy lại <code>04_CSDL/ChayTatCa.cmd</code> để khôi phục dữ liệu mẫu ban đầu.
+        </div>
+
+        <h2>2. Tài khoản đăng nhập mẫu</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tên đăng nhập</th>
+                <th>Mật khẩu</th>
+                <th>Vai trò / Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>admin</code></td>
+                <td><code>Admin@123</code></td>
+                <td><span class="badge">Quản trị</span> Đầy đủ quyền (quản lý NV, xóa phường/tổ)</td>
+              </tr>
+              <tr>
+                <td><code>cskv01</code>, <code>cskv02</code>, <code>cskv03</code></td>
+                <td><code>Cskv@123</code></td>
+                <td><span class="badge badge-info">CSKV</span> Không thấy menu Nhân viên, không xóa phường/tổ</td>
+              </tr>
+              <tr>
+                <td><code>cskv04</code></td>
+                <td><code>Cskv@123</code></td>
+                <td><span class="badge badge-danger">Đã nghỉ</span> Dùng kiểm thử RB18 (không đăng nhập được)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Lệnh thường dùng trong dự án</h2>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Biên dịch báo cáo LaTeX &amp; PlantUML</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre># Trong thư mục 03_Bao_Cao/
+xelatex main.tex &amp;&amp; xelatex main.tex
+
+# Xuất lại sơ đồ khi sửa PlantUML
+plantuml -tpng -o ../images diagrams/erd.puml
+
+# Trong thư mục 02_TK/Kien_Thuc/src/
+xelatex -output-directory=.. phien_ban_1_kien_thuc.tex</pre>
+        </div>
+
+        <h2 id="checklist">4. Checklist trước khi nộp bài (tự lưu trạng thái)</h2>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="sql_empty" /><span>Chạy lại <code>04_CSDL/ChayTatCa.cmd</code> trên CSDL trống không có lỗi.</span></li>
+          <li><input type="checkbox" data-key="sql_test" /><span>Chạy <code>06_KiemThu/01_KiemThu_RangBuoc.sql</code> đạt 28/28 và <code>02_KiemTra_DuLieu.sql</code> có 3 dòng vi phạm = 0.</span></li>
+          <li><input type="checkbox" data-key="keyboard" /><span>Thử thao tác trọn một nghiệp vụ hoàn toàn bằng bàn phím (Tab, Enter, Esc, phím tắt).</span></li>
+          <li><input type="checkbox" data-key="oneil" /><span>Thử nhập tên có dấu nháy đơn (<code>O'Neil</code>) không bị lỗi SQL.</span></li>
+          <li><input type="checkbox" data-key="rollback" /><span>Thử gây lỗi giữa chừng khi tách hộ để xác nhận rollback toàn bộ.</span></li>
+          <li><input type="checkbox" data-key="rpt" /><span>Kiểm tra 5 mẫu Crystal Reports hiển thị đúng trên máy có Runtime 64-bit.</span></li>
+          <li><input type="checkbox" data-key="clean_zip" /><span>Xóa các thư mục <code>bin/</code>, <code>obj/</code>, <code>.vs/</code> trước khi nén file ZIP nộp LMS.</span></li>
+          <li><input type="checkbox" data-key="pdf" /><span>Kiểm tra bản PDF báo cáo chung (mục lục, số hình/bảng, trang phân công).</span></li>
+        </ul>
+
+        <div class="pager">
+          <a href="bao-cao.html"><small>← Trang trước</small><strong>Báo cáo &amp; Sơ đồ</strong></a>
+          <a class="next" href="../index.html"><small>Về đầu →</small><strong>Trang chủ</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Chuyên đề 6: Kiểm thử &amp; Nộp bài</span>
+        <span>Nguồn: <code>README.md</code>, <code>04_CSDL/README.md</code>, <code>05_Chuong_Trinh/README.md</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chương trình WinForms – IT09.BTL.021</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="chuong-trinh" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Chương trình (WinForms)</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">05_Chuong_Trinh/ · C# .NET Framework 4.7.2 (x64)</span>
+          <h1>Kiến trúc chương trình <code>QuanLyNhanKhau</code></h1>
+          <p>Solution thiết kế theo kiến trúc 4 tầng (DTO / DAL / BUS / GUI), project kiểu SDK tự nhận tệp <code>.cs</code> mới để các thành viên ghép bài không xung đột.</p>
+        </div>
+
+        <h2 id="kien-truc">1. Kiến trúc 4 tầng</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>DTO (Data Transfer Object)</h3>
+            <p>8 lớp thực thể tương ứng 8 bảng CSDL + <code>TongQuanDTO</code>. Đặt tên theo quy ước <code>&lt;BangKhongTbl&gt;DTO</code>.</p>
+          </div>
+          <div class="card">
+            <h3>DAL (Data Access Layer)</h3>
+            <p>Lớp dùng chung <code>Ket</code> gọi Stored Procedure qua <code>SqlParameter</code> (không viết SQL trực tiếp trong C#). 5 lớp <code>&lt;PhanHe&gt;DAL</code>.</p>
+          </div>
+          <div class="card">
+            <h3>BUS (Business Logic Layer)</h3>
+            <p>Kiểm tra dữ liệu nhập (<code>KiemTra</code>), kiểm tra phân quyền (<code>PhienDangNhap</code>) và chuyển <code>SqlException</code> thành <code>LoiNghiepVu</code> tiếng Việt qua <code>GoiCSDL</code>.</p>
+          </div>
+          <div class="card">
+            <h3>GUI (Presentation Layer)</h3>
+            <p>Các form WinForms dùng chung <code>GiaoDien</code> và <code>KieuHien.ApDung(this)</code> (xanh lá đậm <code>(27,94,32)</code>, vàng nhấn <code>(191,143,0)</code>).</p>
+          </div>
+        </div>
+
+        <h2 id="forms">2. Danh sách Form theo phân hệ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phân hệ</th>
+                <th>Các Form</th>
+                <th>Phụ trách</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hệ thống</strong></td>
+                <td><code>frmDangNhap</code>, <code>frmChinh</code> (MDI), <code>frmDoiMatKhau</code>, <code>frmNhanVien</code>, <code>frmSuaNhanVien</code></td>
+                <td>Khang</td>
+              </tr>
+              <tr>
+                <td><strong>Địa bàn</strong></td>
+                <td><code>frmPhuong</code>, <code>frmSuaPhuong</code>, <code>frmToDanPho</code>, <code>frmSuaToDanPho</code></td>
+                <td>Khởi</td>
+              </tr>
+              <tr>
+                <td><strong>Nhân khẩu – hộ</strong></td>
+                <td><code>frmNhanKhau</code>, <code>frmSuaNhanKhau</code>, <code>frmHoKhau</code>, <code>frmDangKyHoMoi</code>, <code>frmThemPhuThuoc</code>, <code>frmKhaiSinh</code></td>
+                <td>LHLong</td>
+              </tr>
+              <tr>
+                <td><strong>Biến động</strong></td>
+                <td><code>frmTachHo</code>, <code>frmNhapHo</code>, <code>frmChuyenDi</code>, <code>frmBaoTu</code>, <code>frmDoiChuHo</code>, <code>frmLichSu</code></td>
+                <td>PĐLong</td>
+              </tr>
+              <tr>
+                <td><strong>Tra cứu – báo cáo</strong></td>
+                <td><code>frmQuanHe</code>, <code>frmTimKiem</code>, <code>frmThongKe</code>, <code>frmBaoCao</code></td>
+                <td>Nam</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>Cơ chế mở Form tự động &amp; Quy tắc điều khiển</strong>
+          • Menu và Toolbar của <code>frmChinh</code> lưu tên lớp trong <code>Tag</code> (ví dụ <code>frmPhuong</code>) và mở qua reflection trong namespace <code>QuanLyNhanKhau.GUI</code>.<br />
+          • Đặt tên điều khiển: 3 chữ tiền tố + tên trường (<code>txtSoDinhDanh</code>, <code>dtpNgaySinh</code>, <code>cboMaToDanPho</code>) để <code>ErrorProvider</code> hiển thị lỗi ngay tại ô.<br />
+          • Phân quyền kép: ẩn menu ở GUI và gọi <code>PhienDangNhap.YeuCauQuanTri()</code> ở tầng BUS.
+        </div>
+
+        <h2 id="phim-tat">3. Hệ thống phím tắt chung</h2>
+        <div class="filter-bar">
+          <input class="filter-input" type="search" placeholder="Lọc phím tắt (vd: Ctrl+T, Báo tử, F2...)" data-filter-table="keyTable" />
+        </div>
+        <div class="table-wrap">
+          <table id="keyTable">
+            <thead>
+              <tr>
+                <th>Phạm vi</th>
+                <th>Phím tắt</th>
+                <th>Chức năng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>frmChinh</code></td><td><span class="kbd">Ctrl+1</span> … <span class="kbd">Ctrl+6</span></td><td>Phường, Tổ dân phố, Nhân khẩu, Hộ khẩu, Tìm kiếm, Thống kê</td></tr>
+              <tr><td><code>frmChinh</code></td><td><span class="kbd">Ctrl+H</span>, <span class="kbd">Ctrl+R</span></td><td>Lịch sử biến động, In báo cáo</td></tr>
+              <tr><td><code>frmChinh</code></td><td><span class="kbd">Ctrl+L</span>, <span class="kbd">Alt+F4</span></td><td>Đăng xuất, Thoát</td></tr>
+              <tr><td><code>frmHoKhau</code></td><td><span class="kbd">Ctrl+T</span>, <span class="kbd">Ctrl+G</span></td><td>Tách hộ, Nhập (gộp) hộ</td></tr>
+              <tr><td><code>frmHoKhau</code></td><td><span class="kbd">Ctrl+D</span>, <span class="kbd">Ctrl+B</span></td><td>Chuyển đi, Báo tử</td></tr>
+              <tr><td><code>frmHoKhau</code></td><td><span class="kbd">Ctrl+K</span>, <span class="kbd">Ctrl+M</span></td><td>Khai sinh, Thêm thành viên</td></tr>
+              <tr><td><code>frmHoKhau</code></td><td><span class="kbd">Ctrl+U</span>, <span class="kbd">Ctrl+E</span></td><td>Đổi chủ hộ, Lịch sử biến động của hộ đang chọn</td></tr>
+              <tr><td><code>frmNhanKhau</code></td><td><span class="kbd">Ctrl+E</span></td><td>Lịch sử biến động của người đang chọn</td></tr>
+              <tr><td>Cửa sổ danh sách</td><td><span class="kbd">Ctrl+N</span>, <span class="kbd">F2</span>, <span class="kbd">Delete</span>, <span class="kbd">F5</span>, <span class="kbd">Ctrl+F</span></td><td>Thêm, Sửa, Xóa, Tải lại, Đến ô tìm</td></tr>
+              <tr><td>Hộp thoại</td><td><span class="kbd">Enter</span>, <span class="kbd">Esc</span></td><td>Lưu (<code>AcceptButton</code>), Hủy/Đóng (<code>CancelButton</code>)</td></tr>
+              <tr><td>Mọi nơi</td><td><span class="kbd">Alt</span> + chữ gạch chân</td><td>Mở menu, bấm nút</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Mẫu code chuẩn (DAL → BUS → GUI)</h2>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Mẫu với chức năng Thêm Phường (C# 7.3)</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>// 1. DAL: chỉ gọi SP
+public static int ThemPhuong(string ten, string dienThoai)
+{
+    SqlParameter ma = Ket.TSRa("@MaPhuong", SqlDbType.Int);
+    Ket.ThucThi("sp_Phuong_Them", Ket.TS("@TenPhuong", ten), Ket.TS("@DienThoai", dienThoai), ma);
+    return (int)ma.Value;
+}
+
+// 2. BUS: kiểm tra dữ liệu &amp; gọi DAL qua GoiCSDL
+public static int ThemPhuong(string ten, string dienThoai)
+{
+    string t = KiemTra.ToiDa(KiemTra.BatBuoc(ten, "TenPhuong", "tên phường"), 100, "TenPhuong", "Tên phường");
+    string dt = KiemTra.DienThoai(dienThoai);
+    return GoiCSDL.Lay(() =&gt; DiaBanDAL.ThemPhuong(t, dt));
+}
+
+// 3. GUI: nhận sự kiện, hiển thị lỗi qua ErrorProvider / MessageBox
+private void btnLuu_Click(object sender, EventArgs e)
+{
+    GiaoDien.XoaLoi(errLoi);
+    try { DiaBanBUS.ThemPhuong(txtTenPhuong.Text, txtDienThoai.Text); DialogResult = DialogResult.OK; }
+    catch (Exception ex) { GiaoDien.BaoLoi(this, ex, errLoi); }
+}</pre>
+        </div>
+
+        <div class="pager">
+          <a href="csdl.html"><small>← Trang trước</small><strong>Cơ sở dữ liệu (SQL)</strong></a>
+          <a class="next" href="bao-cao.html"><small>Trang tiếp →</small><strong>Báo cáo &amp; Sơ đồ</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Chuyên đề 4: Chương trình C# WinForms</span>
+        <span>Nguồn: <code>05_Chuong_Trinh/README.md</code>, <code>00_Quan_Ly/DAC_TA_CHUNG.md</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

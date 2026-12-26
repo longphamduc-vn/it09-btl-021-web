@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="SoDoUseCase" id="sodousecase">
+    <mxGraphModel dx="1400" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="bienHeThong" value="Hệ thống Quản lý nhân khẩu của một quận" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="270" y="10" width="330" height="740" as="geometry" />
+        </mxCell>
+
+        <mxCell id="acQuanTri" value="Quản trị" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="40" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="acCanBo" value="Cán bộ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="30" y="640" width="40" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc1" value="Đăng nhập" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="40" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc2" value="Quản lý phường" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="105" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc3" value="Quản lý tổ dân phố" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="170" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc4" value="Quản lý nhân khẩu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="235" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc5" value="Quản lý hộ khẩu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="300" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc6" value="Khai sinh / Báo tử" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="365" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc7" value="Tách hộ / Nhập hộ / Chuyển đi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="430" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc8" value="Quản lý nhân viên" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="495" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc9" value="In báo cáo (Crystal Reports)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="560" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc10" value="Xem thống kê" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="625" width="270" height="45" as="geometry" /></mxCell>
+        <mxCell id="uc11" value="Tra cứu &amp; tìm kiếm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="690" width="270" height="45" as="geometry" /></mxCell>
+
+        <!-- Quan tri: truc doc rieng x=150, vao canh trai moi oval o entryY=0.3 -->
+        <mxCell id="qt1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc4"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc5"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc6"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc7"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc8"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc9"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc10"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+        <mxCell id="qt11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="acQuanTri" target="uc11"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="62" /></Array></mxGeometry></mxCell>
+
+        <!-- Can bo: truc doc rieng x=220, hoan toan tach biet voi truc Quan tri x=150 - khong lam Quan ly nhan vien (uc8) -->
+        <mxCell id="cb1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc4"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc5"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc6"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc7"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc9"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc10"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+        <mxCell id="cb11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="acCanBo" target="uc11"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="675" /></Array></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

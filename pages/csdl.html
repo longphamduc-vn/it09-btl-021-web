@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cơ sở dữ liệu – IT09.BTL.021</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body data-page="csdl" data-root="..">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">IT09.BTL.021 / <strong>Cơ sở dữ liệu (SQL)</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="searchBtn" type="button">Tìm nhanh <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="themeBtn" type="button">☾ Tối</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <span class="page-eyebrow">04_CSDL/ · SQL Server 2019+</span>
+          <h1>Thiết kế CSDL <code>QuanLyNhanKhau_N9</code></h1>
+          <p>Gồm 8 bảng (đạt 3NF), 2 view, 1 hàm vô hướng, 51 Stored Procedure, 3 trigger và dữ liệu mẫu 22 hộ, 66 nhân khẩu. Mọi khóa chính là <code>INT IDENTITY</code>, chuỗi dùng <code>NVARCHAR</code>.</p>
+        </div>
+
+        <h2 id="bang">1. Cấu trúc 8 bảng (theo thứ tự tạo khóa ngoại)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên bảng</th>
+                <th>Trường chính</th>
+                <th>Phụ trách</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><code>tblPhuong</code></td>
+                <td><code>MaPhuong</code> (PK), <code>TenPhuong</code> (UNIQUE), <code>DienThoai</code></td>
+                <td>Khởi</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><code>tblNhanVien</code></td>
+                <td><code>MaNhanVien</code> (PK), <code>HoTen</code>, <code>DienThoai</code>, <code>TenDangNhap</code> (UNIQUE), <code>MatKhauBam</code> (<code>VARBINARY(32)</code>, SHA2_256), <code>VaiTro</code> (Quản trị/CSKV), <code>DangCongTac</code> (BIT)</td>
+                <td>Khang</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><code>tblQuanHe</code></td>
+                <td><code>MaQuanHe</code> (PK), <code>TenQuanHe</code> (UNIQUE)</td>
+                <td>Nam</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><code>tblNhanKhau</code></td>
+                <td><code>MaNhanKhau</code> (PK), <code>SoDinhDanh</code> (<code>CHAR(12)</code> UNIQUE), <code>HoTen</code>, <code>NgaySinh</code>, <code>GioiTinh</code>, <code>NgheNghiep</code>, <code>NoiLamViec</code>, <code>DienThoai</code>, <code>TrangThai</code>, <code>NgayMat</code>, <code>NgayChuyenDi</code>, <code>NoiChuyenDen</code></td>
+                <td>LHLong</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><code>tblToDanPho</code></td>
+                <td><code>MaToDanPho</code> (PK), <code>TenToDanPho</code>, <code>MaPhuong</code> (FK), <code>MaCSKV</code> (FK → tblNhanVien, NULL), <code>MaToTruong</code> (FK → tblNhanKhau, NULL), <code>DienThoai</code>; UNIQUE(TenToDanPho, MaPhuong)</td>
+                <td>Khởi</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><code>tblHoKhau</code></td>
+                <td><code>MaHoKhau</code> (PK), <code>MaChuHo</code> (FK → tblNhanKhau), <code>MaToDanPho</code> (FK), <code>DiaChi</code>, <code>NgayDangKy</code>, <code>TrangThai</code> (Đang hoạt động/Đã giải thể), <code>NgayGiaiThe</code></td>
+                <td>LHLong</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><code>tblNguoiPhuThuoc</code></td>
+                <td><code>MaPhuThuoc</code> (PK), <code>MaHoKhau</code> (FK), <code>MaNhanKhau</code> (FK), <code>MaQuanHe</code> (FK), <code>NgayVao</code>, <code>NgayRa</code> (NULL = đang ở trong hộ)</td>
+                <td>LHLong</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><code>tblLichSuBienDong</code></td>
+                <td><code>MaBienDong</code> (PK), <code>MaNhanKhau</code> (FK), <code>MaHoKhau</code> (FK, NULL), <code>LoaiBienDong</code>, <code>NgayBienDong</code>, <code>MoTa</code>, <code>MaNhanVien</code> (FK)</td>
+                <td>PĐLong</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="doi-chieu">2. Đối chiếu với 4 bảng gợi ý của đề bài</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Đề bài gợi ý</th>
+                <th>Thiết kế trong bài</th>
+                <th>Thay đổi &amp; Lý do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>tblPhuong</code></td>
+                <td><code>tblPhuong</code></td>
+                <td>Giữ nguyên.</td>
+              </tr>
+              <tr>
+                <td><code>tblTodanpho</code></td>
+                <td><code>tblToDanPho</code></td>
+                <td><code>MaCSKV</code> trỏ tới <code>tblNhanVien</code>; <code>MaToTruong</code> trỏ tới <code>tblNhanKhau</code>.</td>
+              </tr>
+              <tr>
+                <td><code>tblNhankhau</code></td>
+                <td><code>tblNhanKhau</code> + <code>tblHoKhau</code></td>
+                <td>Tách thông tin cá nhân (mọi người) vào <code>tblNhanKhau</code>; thông tin hộ (chủ hộ, tổ, địa chỉ) vào <code>tblHoKhau</code>.</td>
+              </tr>
+              <tr>
+                <td><code>tblNguoi_phu_thuoc</code></td>
+                <td><code>tblNguoiPhuThuoc</code></td>
+                <td>Chuyển họ tên, nghề nghiệp, giới tính sang <code>tblNhanKhau</code>; bảng chỉ giữ khóa ngoại hộ, người, quan hệ và ngày vào/ra.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Lý do tách bảng</strong>
+          Khi thực hiện nghiệp vụ <em>Tách hộ</em> hoặc <em>Đổi chủ hộ</em>, một thành viên trở thành chủ hộ mới mà không phải sao chép hay xóa dữ liệu cá nhân giữa hai bảng khác nhau.
+        </div>
+
+        <h2 id="rang-buoc">3. 19 Ràng buộc toàn vẹn (RB01–RB19)</h2>
+        <div class="filter-bar">
+          <input class="filter-input" type="search" placeholder="Lọc ràng buộc (vd: RB19, chủ hộ, Trigger, 18 tuổi...)" data-filter-table="rbTable" />
+        </div>
+        <div class="table-wrap">
+          <table id="rbTable">
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Nội dung ràng buộc</th>
+                <th>Cài đặt bằng</th>
+                <th>Phụ trách</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge">RB01</span></td><td>Số định danh đủ 12 chữ số, không trùng</td><td>CHECK + UNIQUE</td><td>LHLong</td></tr>
+              <tr><td><span class="badge">RB02</span></td><td>Ngày sinh ≤ hôm nay; ngày mất, chuyển đi ≥ ngày sinh</td><td>CHECK</td><td>LHLong</td></tr>
+              <tr><td><span class="badge">RB03</span></td><td><code>Đã mất</code> ⇔ có NgayMat; <code>Đã chuyển đi</code> ⇔ có NgayChuyenDi</td><td>CHECK</td><td>LHLong</td></tr>
+              <tr><td><span class="badge">RB04</span></td><td>Tên phường không trùng; tên tổ không trùng trong cùng phường</td><td>UNIQUE</td><td>Khởi</td></tr>
+              <tr><td><span class="badge">RB05</span></td><td>CSKV của tổ phải là nhân viên vai trò CSKV, đang công tác</td><td>Trigger <code>trg_ToDanPho_KiemTraPhuTrach</code> + SP sửa NV</td><td>Khởi, Khang</td></tr>
+              <tr><td><span class="badge">RB06</span></td><td>Tổ trưởng đang cư trú và thuộc một hộ đang hoạt động của chính tổ</td><td>Trigger <code>trg_ToDanPho_KiemTraPhuTrach</code> + SP biến động</td><td>Khởi, PĐLong</td></tr>
+              <tr><td><span class="badge">RB07</span></td><td>Mỗi hộ đang hoạt động có đúng một chủ hộ đang cư trú</td><td>NOT NULL + Trigger <code>trg_HoKhau_KiemTraChuHo</code></td><td>PĐLong</td></tr>
+              <tr><td><span class="badge">RB08</span></td><td>Mỗi nhân khẩu thuộc tối đa một hộ đang hoạt động tại một thời điểm</td><td>Filtered UNIQUE index <code>UX_NguoiPhuThuoc_DangO</code> + Trigger</td><td>LHLong, PĐLong</td></tr>
+              <tr><td><span class="badge">RB09</span></td><td>Người đã mất / đã chuyển đi không được thêm vào hộ hoặc làm chủ hộ</td><td>Trigger thành viên &amp; chủ hộ</td><td>LHLong, PĐLong</td></tr>
+              <tr><td><span class="badge">RB10</span></td><td><code>NgayRa &gt;= NgayVao</code></td><td>CHECK</td><td>LHLong</td></tr>
+              <tr><td><span class="badge">RB11</span></td><td>Báo tử / chuyển đi chủ hộ: hộ còn người phải chỉ định chủ hộ mới; hết người thì giải thể</td><td>SP + Transaction</td><td>PĐLong</td></tr>
+              <tr><td><span class="badge">RB12</span></td><td>Tách hộ: chủ hộ mới phải là thành viên đang ở hộ cũ; chủ hộ cũ ở lại</td><td>SP + Transaction</td><td>PĐLong</td></tr>
+              <tr><td><span class="badge">RB13</span></td><td>Nhập hộ: hai hộ khác nhau cùng đang hoạt động; hộ bị nhập chuyển <code>Đã giải thể</code></td><td>SP + Transaction</td><td>PĐLong</td></tr>
+              <tr><td><span class="badge">RB14</span></td><td>Khai sinh: trẻ thêm vào hộ đang hoạt động có cha hoặc mẹ ở trong hộ</td><td>SP + Transaction</td><td>LHLong</td></tr>
+              <tr><td><span class="badge">RB15</span></td><td>Mọi nghiệp vụ biến động ghi lịch sử kèm nhân viên thực hiện trong cùng Transaction</td><td>SP</td><td>PĐLong</td></tr>
+              <tr><td><span class="badge">RB16</span></td><td>Ngày biến động không sau hôm nay</td><td>CHECK</td><td>PĐLong</td></tr>
+              <tr><td><span class="badge">RB17</span></td><td>Không xóa phường còn tổ, tổ còn hộ, quan hệ đang dùng, nhân khẩu có lịch sử</td><td>FK (NO ACTION) + SP kiểm tra</td><td>Nhóm</td></tr>
+              <tr><td><span class="badge">RB18</span></td><td>Tên đăng nhập không trùng; mật khẩu băm SHA2_256; NV nghỉ việc không đăng nhập được</td><td>UNIQUE + <code>HASHBYTES</code> + SP đăng nhập</td><td>Khang</td></tr>
+              <tr><td><span class="badge badge-accent">RB19</span></td><td>Chủ hộ phải đủ 18 tuổi (trừ trường hợp chủ hộ mất/chuyển đi mà hộ không còn ai đủ 18 tuổi)</td><td><code>fn_TuoiNhanKhau</code> + SP (53007, 54018, 54037, 54044)</td><td>LHLong, PĐLong</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="quy-uoc">4. Quy ước Stored Procedure, View, Trigger &amp; Mã lỗi</h2>
+        <ul>
+          <li><strong>CRUD:</strong> <code>sp_&lt;Bang&gt;_DanhSach</code>, <code>_Tim</code>, <code>_Them</code> (OUTPUT), <code>_Sua</code>, <code>_Xoa</code>.</li>
+          <li><strong>Nghiệp vụ:</strong> <code>sp_NghiepVu_&lt;Ten&gt;</code> (TachHo, NhapHo, ChuyenDi, BaoTu, DoiChuHo, KhaiSinh, NhapVaoHo).</li>
+          <li><strong>View &amp; Hàm:</strong> <code>fn_TuoiNhanKhau(@NgaySinh, @MocNgay)</code>, <code>vw_NhanKhauCuTru</code>, <code>vw_HoKhauChiTiet</code>.</li>
+          <li><strong>Mã lỗi <code>THROW</code> theo người:</strong> Khang <code>51xxx</code> · Khởi <code>52xxx</code> · LHLong <code>53xxx</code> · PĐLong <code>54xxx</code> · Nam <code>55xxx</code>.</li>
+          <li><strong>Tham số JSON:</strong> <code>sp_NghiepVu_TachHo</code>, <code>_NhapHo</code>, <code>_DoiChuHo</code> nhận danh sách dạng <code>[{"MaNhanKhau":12,"MaQuanHe":3}]</code>.</li>
+          <li><strong>Mã hóa tệp:</strong> script <code>.sql</code> lưu UTF-8 có BOM (kèm <code>SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON;</code>); riêng <code>ThuTu.txt</code> lưu UTF-8 <strong>không BOM</strong>.</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Khung SP nghiệp vụ chuẩn (SQL Server)</span>
+            <button class="copy-btn" type="button">Sao chép</button>
+          </div>
+          <pre>SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+CREATE OR ALTER PROCEDURE dbo.sp_NghiepVu_ViDu
+  @MaNhanVien INT
+AS
+BEGIN
+  SET NOCOUNT ON;
+  SET XACT_ABORT ON;
+  BEGIN TRY
+    BEGIN TRANSACTION;
+      -- Các bước cập nhật dữ liệu &amp; ghi tblLichSuBienDong (RB15)
+    COMMIT TRANSACTION;
+  END TRY
+  BEGIN CATCH
+    IF @@TRANCOUNT &gt; 0 ROLLBACK TRANSACTION;
+    THROW;
+  END CATCH
+END;
+GO</pre>
+        </div>
+
+        <div class="pager">
+          <a href="quy-trinh.html"><small>← Trang trước</small><strong>Quy trình &amp; Phân công</strong></a>
+          <a class="next" href="chuong-trinh.html"><small>Trang tiếp →</small><strong>Chương trình (WinForms)</strong></a>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Chuyên đề 3: Cơ sở dữ liệu (SQL Server)</span>
+        <span>Nguồn: <code>04_CSDL/README.md</code>, <code>00_Quan_Ly/DAC_TA_CHUNG.md</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
