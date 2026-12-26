@@ -59,7 +59,6 @@ window.SITE_DATA = {
     { title: "Luồng chạy NutLuu_Click (frmTachHo, frmBaoTu)", desc: "GUI -> BUS (DieuLeHoKhau/DieuLeNhanKhau) -> DAL (KhoHoKhau) -> SP sp_NghiepVu_TachHo (65301–65307).", href: "pages/pham-duc-long.html#muc-3" },
     { title: "Code thêm trường mới liên kết bảng CSDL (FK)", desc: "6 bước trên bản D09: ALTER TABLE REFERENCES -> SP -> ThucThe.cs -> KhoHoKhau -> DieuLeHoKhau -> GUI.", href: "pages/pham-duc-long.html#muc-4" },
     { title: "Chức năng & Giao diện thật (Bản D09)", desc: "Ảnh màn hình thật (gồm 4 hộp thoại Tách/Nhập/Chuyển đi/Báo tử) & sơ đồ ngay trong trang Phạm Đức Long.", href: "pages/pham-duc-long.html#muc-2-giao-dien" },
-    { title: "Chi tiết nghiệp vụ & luồng xử lý các nút (D09)", desc: "Toàn bộ luồng GUI → BUS → DAL → SQL cho frmHoKhau, Tách hộ, Nhập hộ, Chuyển đi, Báo tử, Khai sinh, Lịch sử, Báo cáo & bảng mã lỗi 65xxx.", href: "pages/luong-xu-ly.html" },
-    { title: "Bảng tra mã lỗi SQL THROW 65101–65314", desc: "Ý nghĩa từng mã lỗi ở sp_NghiepVu_TachHo, NhapHo, ChuyenDi, BaoTu, KhaiSinh.", href: "pages/luong-xu-ly.html#ma-loi" },
+    { title: "Chi tiết nghiệp vụ & luồng xử lý các nút (D09)", desc: "Toàn bộ luồng GUI → BUS → DAL → SQL cho frmHoKhau, Tách hộ, Nhập hộ, Chuyển đi, Báo tử, Khai sinh, Lịch sử, Báo cáo & Transaction.", href: "pages/luong-xu-ly.html" },
   ],
 };

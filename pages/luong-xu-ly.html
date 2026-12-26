@@ -105,7 +105,7 @@
               <tr>
                 <td><strong>Thêm hộ</strong><br /><code>NutThemHo_Click</code></td>
                 <td>Không yêu cầu chọn dòng trước.</td>
-                <td>Mở hộp thoại <code>frmDangKyHoMoi</code> để lập hộ khẩu mới.</td>
+                <td>Mở hộp thoại <code>frmDangKyHoMoi</code> để lập hộ khẩu mới (từ chối nếu người được chọn không đủ điều kiện làm chủ hộ: đã mất, đã chuyển đi hoặc đang là chủ hộ khác).</td>
                 <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
               </tr>
               <tr>
@@ -135,7 +135,7 @@
               <tr>
                 <td><strong>Thêm thành viên</strong><br /><code>NutThemPhuThuoc_Click</code></td>
                 <td>Chọn hộ khẩu tiếp nhận nhân khẩu.</td>
-                <td>Mở hộp thoại <code>frmThemPhuThuoc(hk.MaHoKhau)</code>.</td>
+                <td>Mở hộp thoại <code>frmThemPhuThuoc(hk.MaHoKhau)</code> (từ chối nếu nhân khẩu đang là thành viên của hộ khẩu khác).</td>
                 <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
               </tr>
               <tr>
@@ -163,8 +163,8 @@
             <p>Cho phép tách một người phụ thuộc đang cư trú hợp lệ ra khỏi hộ khẩu hiện tại để đứng tên làm <strong>chủ hộ mới</strong> tại một tổ dân phố (có thể giữ nguyên hoặc chuyển sang tổ dân phố khác).</p>
             <div class="meta-row">
               <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_pt.MaPhuThuoc</code>, <code>hopToDanPho</code>, <code>chonNgay</code>, <code>MaNhanVien</code></div>
-              <div class="meta-item"><b>Tiền điều kiện bắt buộc</b>Người tách đang còn ở hộ cũ (<code>NgayKetThuc IS NULL</code>), đủ 18 tuổi, không đang là chủ hộ khác.</div>
               <div class="meta-item"><b>Đầu ra</b>Mã hộ khẩu mới <code>@MaHoKhauMoi</code> (<code>OUTPUT</code>) và bản ghi lịch sử <em>Tách hộ</em>.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy người phụ thuộc đang hoạt động, chưa đủ 18 tuổi tại ngày tách hộ, tổ dân phố mới không tồn tại, không đủ điều kiện làm chủ hộ, ngày tách ở tương lai hoặc trước ngày vào hộ.</div>
             </div>
 
             <div class="flow-strip">
@@ -353,38 +353,6 @@
             </ul>
           </div>
         </details>
-
-        <h2 id="ma-loi">4. Tổng hợp các lỗi kiểm tra nghiệp vụ trên SQL Server</h2>
-        <p>Khi vi phạm bất kỳ quy tắc nào dưới đây, thủ tục SQL sẽ dừng giao dịch (nếu có) và trả về thông điệp lỗi tiếng Việt; lớp <code>Soat.BoTuTrigger</code> tự động chuyển thành ngoại lệ <code>LoiDieuLe</code> để hiển thị trực tiếp lên màn hình.</p>
-        <div class="filter-bar">
-          <input class="filter-input" type="search" placeholder="Tìm nhanh theo nhóm, nội dung lỗi hoặc tên SP..." data-filter-table="errTable" />
-        </div>
-        <div class="table-wrap">
-          <table id="errTable">
-            <thead>
-              <tr><th>Nhóm</th><th>Nội dung lỗi / Điều kiện chặn</th><th>Thủ tục áp dụng</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="badge">Hộ khẩu</span></td><td>Người được chọn không đủ điều kiện làm chủ hộ (đã mất, đã chuyển đi hoặc đang là chủ hộ khác).</td><td><code>sp_HoKhau_ThemMoi</code></td></tr>
-              <tr><td><span class="badge">Hộ khẩu</span></td><td>Không thể giải thể hộ khẩu đang còn người phụ thuộc.</td><td><code>sp_HoKhau_GiaiThe</code></td></tr>
-              <tr><td><span class="badge badge-info">Thành viên</span></td><td>Nhân khẩu đang là thành viên của một hộ khẩu khác.</td><td><code>sp_NguoiPhuThuoc_Them</code></td></tr>
-              <tr><td><span class="badge badge-accent">Tách hộ</span></td><td>Không tìm thấy người phụ thuộc đang hoạt động để tách hộ.</td><td><code>sp_NghiepVu_TachHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Tách hộ</span></td><td>Người tách hộ phải đủ 18 tuổi tại ngày tách hộ.</td><td><code>sp_NghiepVu_TachHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Tách hộ</span></td><td>Tổ dân phố của hộ khẩu mới không tồn tại.</td><td><code>sp_NghiepVu_TachHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Tách hộ</span></td><td>Người tách hộ không đủ điều kiện làm chủ hộ mới.</td><td><code>sp_NghiepVu_TachHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Nhập hộ</span></td><td>Không tìm thấy hộ khẩu nguồn đang hoạt động.</td><td><code>sp_NghiepVu_NhapHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Nhập hộ</span></td><td>Hộ khẩu nguồn và hộ khẩu đích không được trùng nhau.</td><td><code>sp_NghiepVu_NhapHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Nhập hộ</span></td><td>Hộ khẩu đích phải đang ở trạng thái hoạt động.</td><td><code>sp_NghiepVu_NhapHo</code></td></tr>
-              <tr><td><span class="badge badge-accent">Nhập hộ</span></td><td>Danh mục quan hệ chưa có mục <em>"Khác"</em>.</td><td><code>sp_NghiepVu_NhapHo</code></td></tr>
-              <tr><td><span class="badge">Dùng chung</span></td><td>Ngày thực hiện nghiệp vụ không được nằm ở tương lai.</td><td>Tách hộ, Nhập hộ, Chuyển đi, Báo tử, Khai sinh</td></tr>
-              <tr><td><span class="badge">Dùng chung</span></td><td>Ngày nghiệp vụ sớm hơn ngày vào hộ hoặc ngày đăng ký hộ nguồn.</td><td>Tách hộ, Nhập hộ, Chuyển đi, Báo tử</td></tr>
-              <tr><td><span class="badge">Trạng thái</span></td><td>Nhân khẩu hoặc chủ hộ không còn sống (đã mất/đã chuyển đi).</td><td>Nhập hộ, Chuyển đi, Báo tử</td></tr>
-              <tr><td><span class="badge">Trạng thái</span></td><td>Không tìm thấy nhân khẩu tương ứng trong hệ thống.</td><td>Chuyển đi, Báo tử</td></tr>
-              <tr><td><span class="badge badge-info">Khai sinh</span></td><td>Chỉ được khai sinh vào hộ khẩu đang hoạt động.</td><td><code>sp_NhanKhau_KhaiSinh</code></td></tr>
-              <tr><td><span class="badge badge-danger">Báo tử</span></td><td>Ngày mất không được trước ngày sinh.</td><td><code>sp_NhanKhau_BaoTu</code></td></tr>
-            </tbody>
-          </table>
-        </div>
 
         <div class="pager">
           <a href="pham-duc-long.html"><small>← Trang trước</small><strong>Bảo vệ – Phạm Đức Long</strong></a>
