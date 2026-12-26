@@ -27,10 +27,18 @@
 
       <main class="content">
         <div class="page-header">
-          <span class="page-eyebrow">Phiên bản IT09_PhamDucLong_N09_D09 · Solution QuanLyHoKhau.sln · CSDL QuanLyHoKhau_N09</span>
+          <span class="page-eyebrow">Phiên bản IT09_PhamDucLong_N09_D09 · Solution QuanLyHoKhau.sln · CSDL QuanLyHoKhau_N09 · Cập nhật 26/12/2026</span>
           <h1>Chi tiết nghiệp vụ và luồng xử lý của các nút chức năng</h1>
           <p>Tài liệu mô tả trọn vẹn đường đi của dữ liệu từ thao tác người dùng trên giao diện (Windows Forms) qua tầng nghiệp vụ (BUS), tầng truy cập dữ liệu (DAL) đến thủ tục lưu trữ (Stored Procedure) và giao dịch (Transaction) trên SQL Server.</p>
         </div>
+
+        <!-- [SỬA THÊM] Ghi chú phiên bản: trang đã cập nhật theo các chỗ sửa thêm trong mã nguồn. -->
+        <div class="callout">
+          <strong>Bản cập nhật 26/12/2026.</strong> Trang mô tả mã nguồn hiện tại của D09, gồm các chỗ <code>[SỬA THÊM]</code> trong code:
+          hộp thoại chọn ngày rời hộ, nút <em>Sửa thành viên</em>, ô tìm kiếm mới, khóa dòng trong giao dịch,
+          lịch sử biến động ghi tổ dân phố và bộ kiểm thử <strong>74/74 ca đạt</strong> (<code>03_CSDL/KiemThu_NghiepVu.sql</code>).
+        </div>
+        <!-- [/SỬA THÊM] -->
 
         <h2>1. Kiến trúc luồng xử lý chuẩn (mẫu chung cho mọi nút)</h2>
         <p>Tất cả các nút nghiệp vụ trong ứng dụng đều tuân thủ nghiêm ngặt kiến trúc phân tầng, đảm bảo tách biệt trách nhiệm giữa hiển thị, kiểm tra dữ liệu và thao tác cơ sở dữ liệu:</p>
@@ -57,13 +65,14 @@
           <div class="flow-step layer-sql">
             <span class="step-tag">4 · SQL Server</span>
             <strong>Transaction &amp; Trigger</strong>
-            Kiểm tra toàn vẹn liên bảng, cập nhật nguyên tử (<code>COMMIT</code> hoặc <code>ROLLBACK</code>), ghi lịch sử.
+            Kiểm tra toàn vẹn liên bảng, khóa dòng rồi kiểm tra lại, cập nhật nguyên tử (<code>COMMIT</code> hoặc <code>ROLLBACK</code>), ghi lịch sử.
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-step layer-ui">
             <span class="step-tag">5 · Phản hồi UI</span>
             <strong>Cập nhật giao diện</strong>
-            Thành công: đóng hộp thoại (<code>DialogResult.OK</code>) để form cha tải lại lưới. Lỗi: hiện <code>MessageBox</code> tiếng Việt.
+            <!-- [SỬA THÊM] trước: "để form cha tải lại lưới" - nay dùng NapLaiHoKhau() giữ bộ lọc và dòng đang chọn -->
+            Thành công: đóng hộp thoại (<code>DialogResult.OK</code>), form cha gọi <code>NapLaiHoKhau()</code> để nạp lại mà vẫn giữ bộ lọc tìm kiếm và hộ đang chọn. Lỗi: hiện <code>MessageBox</code> tiếng Việt.
           </div>
         </div>
 
@@ -83,11 +92,13 @@
           </div>
           <p style="font-size:13.4px;color:var(--text-muted);margin:0;">
             <strong>Ví dụ thực tế trong bài (Tách hộ):</strong> một lần bấm <em>Lưu</em> phải làm đồng thời 3 việc — đóng dòng ở hộ cũ, tạo hộ mới và ghi lịch sử biến động. Nhờ Transaction, nếu bước ghi lịch sử gặp lỗi thì hệ thống sẽ tự <code>ROLLBACK</code>, không để xảy ra tình trạng người dân bị rời khỏi hộ cũ mà chưa có hộ mới.
+            Phần khóa dòng (<code>UPDLOCK, HOLDLOCK</code>) xem ở <a href="#khoa-dong">mục 5</a>.
           </p>
         </div>
 
         <h2>2. Tổng quan các nút trên màn hình Quản lý hộ khẩu (<code>frmHoKhau</code>)</h2>
         <p>Sắp xếp đúng theo thứ tự từ trái sang phải, từ trên xuống dưới trên giao diện thật của <code>frmHoKhau</code> (thanh nút <strong>Hộ khẩu</strong> phía trên, thanh nút <strong>Thành viên</strong> phía dưới).</p>
+        <!-- [SỬA THÊM] Cập nhật cả bảng theo mã nguồn hiện tại (điều kiện chặn mới, frmRoiHo, frmSuaPhuThuoc, NapLaiHoKhau). -->
         <div class="filter-bar">
           <input class="filter-input" type="search" placeholder="Lọc nhanh theo tên nút, form, SP hoặc chức năng..." data-filter-table="hoKhauBtnTable" />
         </div>
@@ -99,7 +110,7 @@
                 <th>Thứ tự · Nút trên giao diện</th>
                 <th>Điều kiện trước khi mở</th>
                 <th>Luồng xử lý tiếp theo</th>
-                <th>Lưới được làm mới</th>
+                <th>Sau khi lưu thành công</th>
               </tr>
             </thead>
             <tbody>
@@ -107,100 +118,222 @@
                 <td><span class="badge">Hộ khẩu</span></td>
                 <td><strong>1. Đăng ký hộ mới</strong><br /><code>NutThemHo_Click</code></td>
                 <td>Không yêu cầu chọn dòng trước.</td>
-                <td>Mở hộp thoại <code>frmDangKyHoMoi</code> để lập hộ khẩu mới (từ chối nếu người được chọn không đủ điều kiện làm chủ hộ: đã mất, đã chuyển đi hoặc đang là chủ hộ khác).</td>
-                <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
+                <td>Mở <code>frmDangKyHoMoi</code>. Danh sách chủ hộ chỉ gồm người <strong>còn sống, đủ 18 tuổi, chưa là chủ hộ, chưa thuộc hộ nào</strong> (<code>sp_NhanKhau_DanhSachCoTheLamChuHo</code>) → <code>sp_HoKhau_ThemMoi</code>.</td>
+                <td><code>NapLaiHoKhau(MaHoKhauMoi)</code>: chọn luôn hộ mới, báo <em>“Đã đăng ký hộ khẩu mới số X”</em>.</td>
               </tr>
               <tr>
                 <td><span class="badge">Hộ khẩu</span></td>
                 <td><strong>2. Chuyển tổ</strong><br /><code>NutSuaHo_Click</code></td>
-                <td>Phải chọn 1 hộ khẩu trên lưới trên.</td>
-                <td>Mở hộp thoại <code>frmChonToDanPho(hk)</code> để cập nhật địa bàn.</td>
-                <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
+                <td>Chọn 1 hộ <strong>đang hoạt động</strong> (hộ đã giải thể/chuyển đi bị chặn ngay).</td>
+                <td>Mở <code>frmChonToDanPho(hk)</code>: chặn chọn trùng tổ, hỏi xác nhận nếu đổi sang phường khác → <code>sp_HoKhau_Sua</code>.</td>
+                <td><code>NapLaiHoKhau()</code> và báo kết quả.</td>
               </tr>
               <tr>
                 <td><span class="badge">Hộ khẩu</span></td>
                 <td><strong>3. Giải thể</strong><br /><code>NutGiaiThe_Click</code></td>
-                <td>Chọn 1 hộ và xác nhận hộp thoại <em>Yes/No</em>.</td>
-                <td>Gọi thẳng <code>DieuLeHoKhau.GiaiThe</code> → <code>sp_HoKhau_GiaiThe</code> (từ chối nếu hộ vẫn còn người phụ thuộc).</td>
-                <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
+                <td>Chọn 1 hộ <strong>đang hoạt động</strong>; hộp xác nhận chi tiết, nút mặc định là <em>Không</em>.</td>
+                <td>Gọi <code>DieuLeHoKhau.GiaiThe</code> → <code>sp_HoKhau_GiaiThe</code> (từ chối nếu hộ vẫn còn người phụ thuộc).</td>
+                <td><code>NapLaiHoKhau()</code>.</td>
               </tr>
               <tr>
                 <td><span class="badge">Hộ khẩu</span></td>
                 <td><strong>4. Nhập hộ</strong><br /><code>NutNhapHo_Click</code></td>
                 <td>Chọn hộ <strong>nguồn</strong> (hộ sẽ sáp nhập vào hộ khác).</td>
-                <td>Mở hộp thoại <code>frmNhapHo(hk)</code>.</td>
-                <td>Lưới hộ khẩu (<code>TaiHoKhau()</code>)</td>
+                <td>Mở <code>frmNhapHo(hk)</code>: ô hộ đích gõ được để tìm, xác nhận trước khi lưu → <code>sp_NghiepVu_NhapHo</code>.</td>
+                <td><code>NapLaiHoKhau(HoDich.MaHoKhau)</code>: chọn hộ đích, báo kết quả.</td>
               </tr>
               <tr>
                 <td><span class="badge badge-info">Thành viên</span></td>
                 <td><strong>5. Khai sinh</strong><br /><code>NutKhaiSinh_Click</code></td>
-                <td>Chọn hộ khẩu nhận trẻ mới sinh.</td>
-                <td>Mở hộp thoại <code>frmKhaiSinh(hk.MaHoKhau)</code>.</td>
-                <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
+                <td>Chọn hộ khẩu đang hoạt động nhận trẻ mới sinh.</td>
+                <td>Mở <code>frmKhaiSinh(hk.MaHoKhau)</code>; quan hệ chỉ cho chọn <em>Con / Em / Khác</em> → <code>sp_NhanKhau_KhaiSinh</code>.</td>
+                <td><code>NapLaiHoKhau()</code>: cột Sĩ số tăng ngay.</td>
               </tr>
               <tr>
                 <td><span class="badge badge-info">Thành viên</span></td>
                 <td><strong>6. Thêm thành viên</strong><br /><code>NutThemPhuThuoc_Click</code></td>
-                <td>Chọn hộ khẩu tiếp nhận nhân khẩu.</td>
-                <td>Mở hộp thoại <code>frmThemPhuThuoc(hk.MaHoKhau)</code> (từ chối nếu nhân khẩu đang là thành viên của hộ khẩu khác).</td>
-                <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
+                <td>Chọn hộ khẩu đang hoạt động tiếp nhận nhân khẩu.</td>
+                <td>Mở <code>frmThemPhuThuoc(hk.MaHoKhau)</code>; danh sách chỉ gồm người <strong>chưa thuộc hộ nào và không là chủ hộ</strong> (<code>sp_NhanKhau_DanhSachChuaCoHo</code>) → <code>sp_NguoiPhuThuoc_Them</code>.</td>
+                <td><code>NapLaiHoKhau()</code>.</td>
               </tr>
               <tr>
                 <td><span class="badge badge-info">Thành viên</span></td>
                 <td><strong>7. Tách hộ</strong><br /><code>NutTachHo_Click</code></td>
                 <td>Chọn 1 <strong>thành viên</strong> trên lưới phía dưới.</td>
-                <td>Mở hộp thoại <code>frmTachHo(pt)</code>.</td>
-                <td>Cả 2 lưới (<code>TaiHoKhau()</code> &amp; <code>TaiPhuThuoc()</code>)</td>
+                <td>Mở <code>frmTachHo(pt, tổ hiện tại)</code>: chọn sẵn tổ của hộ cũ → <code>sp_NghiepVu_TachHo</code>.</td>
+                <td><code>NapLaiHoKhau(MaHoKhauMoi)</code>: chọn hộ mới, báo số hộ.</td>
               </tr>
               <tr>
                 <td><span class="badge badge-info">Thành viên</span></td>
                 <td><strong>8. Kết thúc/Rời hộ</strong><br /><code>NutKetThuc_Click</code></td>
-                <td>Chọn 1 thành viên và xác nhận <em>Yes/No</em>.</td>
-                <td>Gọi <code>DieuLeHoKhau.KetThucPhuThuoc</code> với ngày hiện tại (<code>DateTime.Now.Date</code>).</td>
-                <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
+                <td>Chọn 1 thành viên.</td>
+                <td>Mở hộp thoại <code>frmRoiHo(pt)</code> để <strong>chọn ngày rời hộ</strong> (trước đây luôn lấy ngày hôm nay) → <code>sp_NguoiPhuThuoc_KetThuc</code>.</td>
+                <td><code>NapLaiHoKhau()</code>.</td>
               </tr>
               <tr>
                 <td><span class="badge badge-info">Thành viên</span></td>
-                <td><strong>9. Sửa thành viên</strong><br /><code>nutSuaPhuThuoc</code></td>
+                <td><strong>9. Sửa thành viên</strong><br /><code>NutSuaPhuThuoc_Click</code></td>
                 <td>Chọn 1 thành viên trên lưới phía dưới.</td>
-                <td>Nút được đặt bổ sung trên <code>frmHoKhau.Designer.cs</code> (cập nhật quan hệ / nghề nghiệp qua <code>sp_NguoiPhuThuoc_Sua</code>).</td>
-                <td>Lưới thành viên (<code>TaiPhuThuoc()</code>)</td>
+                <td>Mở <code>frmSuaPhuThuoc(pt)</code> để sửa quan hệ với chủ hộ và nghề nghiệp → <code>sp_NguoiPhuThuoc_Sua</code>.</td>
+                <td><code>NapLaiHoKhau()</code>.</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="qa-note"><strong>Quy tắc chung:</strong> 5 nút thành viên (Khai sinh, Thêm thành viên, Tách hộ, Kết thúc/Rời hộ, Sửa thành viên) bị <strong>làm mờ</strong> khi chưa chọn hộ hoặc hộ đã giải thể/chuyển đi. <code>NapLaiHoKhau(maChon)</code> nạp lại lưới theo bộ lọc đang gõ, chọn lại hộ cần chọn; nếu hộ mới bị bộ lọc che thì tự xóa ô tìm rồi chọn lại.</div>
+        <!-- [/SỬA THÊM] -->
 
-        <h2>3. Phân tích chuyên sâu từng nút nghiệp vụ</h2>
-
-        <!-- 3.1 TÁCH HỘ -->
-        <!-- 3.1 NHẬP HỘ -->
+        <!-- [SỬA THÊM] Mục mới: ô tìm kiếm và lưới thành viên. -->
+        <h2>3. Ô tìm kiếm và danh sách thành viên</h2>
         <details class="module" open>
-          <summary>3.1. Nghiệp vụ Nhập (gộp) hộ — Nút <code>NutLuu</code> (<code>frmNhapHo.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <summary>3.1. Ô tìm kiếm hộ khẩu (<code>hopTim</code>) <span class="badge badge-accent">Enter / Esc</span></summary>
+          <div class="module-body">
+            <div class="meta-row">
+              <div class="meta-item"><b>Tìm theo</b>Mã hộ (gõ đúng số), họ tên/CCCD chủ hộ, họ tên/CCCD <strong>thành viên đang ở</strong> trong hộ.</div>
+              <div class="meta-item"><b>Cách so khớp</b>Không phân biệt hoa thường, <strong>không phân biệt dấu</strong> (<code>COLLATE Latin1_General_CI_AI</code>, “dang” khớp “Đặng”); bỏ khoảng trắng đầu/cuối; <code>% _ [</code> là ký tự thường.</div>
+              <div class="meta-item"><b>Thứ tự kết quả</b>Hộ có mã đúng bằng từ khóa xếp đầu, sau đó theo mã hộ. Từ khóa rỗng trả về toàn bộ.</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>HopTim_TextChanged</code></strong>Khởi động lại bộ hẹn giờ 300 ms; chữ gợi ý “Tìm: tên, CCCD, mã hộ, thành viên”.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>HenTim_Tick</code> / Enter</strong>Ngừng gõ 300 ms hoặc bấm Enter thì tìm; Esc xóa ô tìm.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoHoKhau.Tim</code></strong>Gọi SP với <code>@TuKhoa</code>.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_HoKhau_Tim</code></strong>Chuẩn hóa từ khóa, thoát ký tự đại diện, tìm trên <code>vw_DanhSachHoKhau</code> và <code>tblNguoiPhuThuoc</code>.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong><code>NapLaiHoKhau()</code></strong>Giữ hộ đang chọn nếu vẫn còn trong kết quả.</div>
+            </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> TK01 (không dấu, chữ hoa), TK02 (khoảng trắng thừa), TK03 (<code>% _ [</code>), TK04 (mã hộ), TK05 (tên thành viên; người đã rời hộ thì không ra), TK06 (từ khóa rỗng).</div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary>3.2. Chọn hộ → lưới thành viên (<code>TaiPhuThuoc</code>) <span class="badge badge-info">Chỉ đọc</span></summary>
+          <div class="module-body">
+            <ul>
+              <li>Mỗi lần đổi dòng trên lưới hộ khẩu, gọi <code>sp_NguoiPhuThuoc_DanhSachTheoHo</code> lấy các thành viên <strong>đang ở</strong> (<code>NgayKetThuc IS NULL</code>). Cột “Ngày kết thúc” được ẩn vì luôn trống.</li>
+              <li>Nhãn phía trên lưới: hộ đang hoạt động hiện <em>“Thành viên của: X (Hộ số N) - chủ hộ + K thành viên”</em> (khớp cột Sĩ số); hộ không còn hoạt động hiện <em>“… - hộ đã chuyển đi, không còn thành viên”</em>.</li>
+              <li>Cột <strong>Sĩ số</strong> = <code>fn_SoNhanKhauTrongHo</code>: hộ đang hoạt động = 1 (chủ hộ) + số thành viên đang ở; hộ đã giải thể/chuyển đi = 0 (ca kiểm thử SS01).</li>
+              <li>Hộ không còn hoạt động hoặc chưa chọn hộ: 5 nút thành viên bị làm mờ, tránh mở hộp thoại rồi mới bị SQL chặn.</li>
+            </ul>
+          </div>
+        </details>
+        <!-- [/SỬA THÊM] -->
+
+        <h2>4. Phân tích chuyên sâu từng nút nghiệp vụ</h2>
+        <p>Theo đúng thứ tự nút trên <code>frmHoKhau</code>; hai nghiệp vụ Chuyển đi và Báo tử nằm trên màn hình <code>frmNhanKhau</code>. Mã lỗi đầy đủ xem ở <a href="#ma-loi">mục 6</a>.</p>
+
+        <!-- [SỬA THÊM] 4.1 ĐĂNG KÝ HỘ MỚI (mục mới) -->
+        <details class="module" open>
+          <summary>4.1. Đăng ký hộ mới — Nút <code>NutLuu</code> (<code>frmDangKyHoMoi.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <div class="module-body">
+            <p>Lập hộ khẩu mới cho một người đang ở tự do (chưa thuộc hộ nào). Người đang là thành viên của hộ khác phải dùng nghiệp vụ <strong>Tách hộ</strong>.</p>
+            <div class="meta-row">
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>hopChuHo</code> (gõ được để tìm theo tên/CCCD), <code>hopToDanPho</code>, <code>chonNgayDangKy</code> (tối đa hôm nay)</div>
+              <div class="meta-item"><b>Đầu ra</b><code>@MaHoKhau OUTPUT</code> → thuộc tính <code>MaHoKhauMoi</code> của form.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Đã mất/chuyển đi/đang là chủ hộ (65101), đang là thành viên hộ khác (65107), chưa đủ 18 tuổi tại ngày đăng ký (65108), ngày ở tương lai (65109), tổ không tồn tại (65110).</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmDangKyHoMoi.Luu()</code></strong><code>TimChuHoDaChon()</code>: chữ gõ tay phải khớp đúng một mục.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.ThemMoi</code></strong>Chặn ngày đăng ký ở tương lai.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoHoKhau.ThemMoi</code></strong>Nhận <code>@MaHoKhau</code> OUTPUT.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_HoKhau_ThemMoi</code></strong>Kiểm tra trước, rồi trong giao dịch khóa và kiểm tra lại 65101, 65107.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Chọn hộ mới</strong><code>NapLaiHoKhau(MaHoKhauMoi)</code> + thông báo.</div>
+            </div>
+            <div class="db-impact">
+              <span class="db-chip"><span class="op op-ins">Insert</span><code>tblHoKhau</code></span>
+            </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> DK01–DK07 (gồm DK07: danh sách chủ hộ hợp lệ không có trẻ em, chủ hộ khác, thành viên hộ khác, người đã mất).</div>
+          </div>
+        </details>
+
+        <!-- [SỬA THÊM] 4.2 CHUYỂN TỔ (mục mới) -->
+        <details class="module">
+          <summary>4.2. Chuyển tổ — Nút <code>NutLuu</code> (<code>frmChonToDanPho.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <div class="module-body">
+            <p>Chuyển một hộ khẩu đang hoạt động sang tổ dân phố khác (có thể khác phường).</p>
+            <div class="meta-row">
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>hk.MaHoKhau</code>, tổ mới (<code>ToMoi</code>)</div>
+              <div class="meta-item"><b>Kiểm tra tại GUI</b>Chặn chọn trùng tổ hiện tại; đổi sang phường khác thì hỏi xác nhận.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Hộ không còn hoạt động (65104), tổ mới không tồn tại (65105), trùng tổ (65106).</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmHoKhau.SuaHo()</code></strong>Chặn hộ không hoạt động, mở <code>frmChonToDanPho</code>.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.Sua</code></strong>Bọc <code>Soat.BoTuTrigger</code>.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_HoKhau_Sua</code></strong><code>UPDATE … WHERE TrangThai = N'Đang hoạt động'</code>; <code>@@ROWCOUNT = 0</code> thì báo 65104.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Báo kết quả</strong><code>NapLaiHoKhau()</code>.</div>
+            </div>
+            <div class="db-impact">
+              <span class="db-chip"><span class="op op-upd">Update</span><code>tblHoKhau</code> (MaToDanPho)</span>
+            </div>
+            <div class="qa-note"><strong>Liên quan báo cáo:</strong> vì hộ có thể đổi tổ, mỗi dòng lịch sử biến động lưu <code>MaToDanPho</code> <em>tại thời điểm xảy ra</em>; báo cáo biến động theo tổ dùng cột này nên không bị lệch sau khi chuyển tổ. Kiểm thử CT01–CT04, BD01–BD05.</div>
+          </div>
+        </details>
+
+        <!-- [SỬA THÊM] 4.3 GIẢI THỂ (mục mới) -->
+        <details class="module">
+          <summary>4.3. Giải thể — Nút <code>NutGiaiThe</code> (<code>frmHoKhau.cs</code>) <span class="badge badge-danger">Xác nhận</span></summary>
+          <div class="module-body">
+            <p>Đóng một hộ khẩu không còn ai ngoài chủ hộ. Không có hộp thoại riêng, chỉ có hộp xác nhận chi tiết với nút mặc định là <em>Không</em>.</p>
+            <div class="meta-row">
+              <div class="meta-item"><b>Điều kiện</b>Hộ đang hoạt động và không còn người phụ thuộc đang ở.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Hộ không còn hoạt động (65103), hộ còn người phụ thuộc (65102).</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmHoKhau.GiaiThe()</code></strong>Chặn hộ không hoạt động, hỏi xác nhận.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.GiaiThe</code></strong>Bọc <code>Soat.BoTuTrigger</code>.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_HoKhau_GiaiThe</code></strong>Trong giao dịch: khóa hộ, kiểm tra lại 65103 và 65102 rồi cập nhật.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Nạp lại</strong><code>NapLaiHoKhau()</code>.</div>
+            </div>
+            <div class="db-impact">
+              <span class="db-chip"><span class="op op-upd">Update</span><code>tblHoKhau</code> (Đã giải thể)</span>
+            </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> GT01–GT03.</div>
+          </div>
+        </details>
+        <!-- [/SỬA THÊM] -->
+
+        <!-- 4.4 NHẬP HỘ -->
+        <details class="module">
+          <summary>4.4. Nghiệp vụ Nhập (gộp) hộ — Nút <code>NutLuu</code> (<code>frmNhapHo.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
           <div class="module-body">
             <p>Sáp nhập toàn bộ một hộ khẩu nguồn đang hoạt động vào một hộ khẩu đích khác. Sau khi hoàn tất, hộ khẩu nguồn được chuyển sang trạng thái <strong>Đã giải thể</strong> để bảo toàn lịch sử cư trú.</p>
             <div class="meta-row">
-              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_hoNguon.MaHoKhau</code>, <code>hopHoDich</code>, <code>hopQuanHe</code>, <code>chonNgay</code>, <code>MaNhanVien</code></div>
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_hoNguon.MaHoKhau</code>, <code>hopHoDich</code> (gõ được để tìm), <code>hopQuanHe</code>, <code>chonNgay</code>, <code>MaNhanVien</code></div>
               <div class="meta-item"><b>Tiền điều kiện bắt buộc</b>Hai hộ khác nhau và cùng đang hoạt động; chủ hộ nguồn còn sống; tồn tại quan hệ <em>"Khác"</em> trong danh mục.</div>
-              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Hộ nguồn không hoạt động, trùng hộ nguồn/đích, hộ đích đã giải thể, chủ hộ cũ không còn sống, ngày nhập quá sớm hoặc ở tương lai, thiếu quan hệ <em>"Khác"</em>.</div>
+              <!-- [SỬA THÊM] thêm 65316 -->
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Hộ nguồn không hoạt động (65302), trùng hộ nguồn/đích (65308), hộ đích không hoạt động (65309), chủ hộ cũ không còn sống (65310), ngày ở tương lai (65305), ngày nhập trước ngày vào hộ của thành viên (65306) hoặc <strong>trước ngày đăng ký hộ đích (65316)</strong>, thiếu quan hệ <em>"Khác"</em> (65314).</div>
             </div>
 
             <div class="flow-strip">
-              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmNhapHo.Luu()</code></strong>Kiểm tra đã chọn cả hộ đích và quan hệ chủ hộ cũ.</div>
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmNhapHo.Luu()</code></strong>Kiểm tra đã chọn hộ đích và quan hệ; hỏi xác nhận (mặc định <em>Không</em>).</div>
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.NhapHo</code></strong>Chặn trùng hộ nguồn/đích và ngày ở tương lai.</div>
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoHoKhau.NhapHo</code></strong>Gọi SP với 5 tham số <code>SqlParameter</code>.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NghiepVu_NhapHo</code></strong>Chạy Transaction 5 bước chuyển thành viên &amp; giải thể hộ cũ.</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NghiepVu_NhapHo</code></strong>Khóa cả hai hộ, kiểm tra lại, rồi chạy Transaction 5 bước.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Cập nhật danh sách</strong>Đóng hộp thoại, gọi <code>TaiHoKhau()</code>.</div>
+              <!-- [SỬA THÊM] trước: TaiHoKhau() -->
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Chọn hộ đích</strong><code>NapLaiHoKhau(HoDich.MaHoKhau)</code> + thông báo.</div>
             </div>
 
             <div class="tx-box">
               <div class="tx-box-title">Thứ tự 5 bước bên trong Transaction</div>
               <ol style="margin:0;padding-left:18px;font-size:13.5px;">
-                <li>Thêm dòng mới ở hộ đích cho các thành viên của hộ nguồn (quan hệ mặc định là <em>"Khác"</em> để cán bộ hiệu chỉnh sau).</li>
-                <li>Ghi lịch sử <code>N'Nhập hộ'</code> cho từng thành viên chuyển sang hộ đích.</li>
+                <li>Thêm dòng mới ở hộ đích cho các thành viên của hộ nguồn (quan hệ mặc định là <em>"Khác"</em> để cán bộ hiệu chỉnh sau bằng nút <em>Sửa thành viên</em>).</li>
+                <li>Ghi lịch sử <code>N'Nhập hộ'</code> cho từng thành viên chuyển sang hộ đích (kèm tổ của hộ đích).</li>
                 <li>Đóng dòng thành viên cũ của hộ nguồn (<code>NgayKetThuc = @NgayNhap</code>) nhằm lưu giữ lịch sử.</li>
                 <li>Thêm chủ hộ cũ thành người phụ thuộc của hộ đích theo quan hệ người dùng đã chọn trên <code>hopQuanHe</code>.</li>
                 <li>Chuyển hộ nguồn sang <code>Đã giải thể</code> và ghi lịch sử <code>N'Nhập hộ'</code> cho chủ hộ cũ.</li>
@@ -212,30 +345,32 @@
                 <span class="db-chip"><span class="op op-log">Log</span><code>tblLichSuBienDong</code></span>
               </div>
             </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> các ca nhập hộ gốc và NH01–NH04.</div>
           </div>
         </details>
 
-        <!-- 3.2 KHAI SINH -->
+        <!-- 4.5 KHAI SINH -->
         <details class="module">
-          <summary>3.2. Nghiệp vụ Khai sinh — Nút <code>NutLuu</code> (<code>frmKhaiSinh.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <summary>4.5. Nghiệp vụ Khai sinh — Nút <code>NutLuu</code> (<code>frmKhaiSinh.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
           <div class="module-body">
             <p>Đăng ký nhân khẩu mới sinh, tự động thêm vào hộ khẩu đang chọn với ngày vào hộ chính là ngày sinh, đồng thời ghi nhật ký biến động loại <em>Khai sinh</em>.</p>
             <div class="meta-row">
-              <div class="meta-item"><b>Dữ liệu đầu vào</b>Họ tên, ngày sinh, giới tính, CCCD (12 chữ số), mã hộ, quan hệ, mã nhân viên.</div>
-              <div class="meta-item"><b>Kiểm tra tại BUS</b>Họ tên ≤ 100 ký tự, ngày sinh ≤ hôm nay, giới tính Nam/Nữ, CCCD đúng 12 ký tự số <code>'0'–'9'</code>.</div>
-              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Ngày sinh ở tương lai, hộ khẩu không còn hoạt động, hoặc trùng số CCCD đã có trong hệ thống.</div>
+              <div class="meta-item"><b>Dữ liệu đầu vào</b>Họ tên, ngày sinh, giới tính, CCCD (12 chữ số), mã hộ, quan hệ (<em>Con / Em / Khác</em>, mặc định <em>Con</em>), mã nhân viên.</div>
+              <div class="meta-item"><b>Kiểm tra tại BUS</b>Họ tên ≤ 100 ký tự, ngày sinh ≤ hôm nay, giới tính Nam/Nữ, CCCD đúng 12 ký tự số <code>'0'–'9'</code>, quan hệ thuộc <code>DieuLeNhanKhau.QuanHeKhaiSinh</code>.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Ngày sinh ở tương lai (65305), hộ khẩu không còn hoạt động (65311), hoặc trùng số CCCD đã có trong hệ thống.</div>
             </div>
 
             <div class="flow-strip">
               <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmKhaiSinh.Luu()</code></strong>Kiểm tra đã chọn <code>hopQuanHe</code>; gom dữ liệu.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeNhanKhau.KhaiSinh</code></strong>Soát định dạng họ tên, ngày sinh, giới tính, CCCD 12 số.</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeNhanKhau.KhaiSinh</code></strong>Soát định dạng họ tên, ngày sinh, giới tính, CCCD 12 số, quan hệ.</div>
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoNhanKhau.KhaiSinh</code></strong>Gọi SP, nhận mã trẻ mới qua <code>@MaNhanKhau OUTPUT</code>.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NhanKhau_KhaiSinh</code></strong>Transaction thêm nhân khẩu → thành viên → lịch sử.</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NhanKhau_KhaiSinh</code></strong>Transaction: khóa hộ, kiểm tra lại 65311, thêm nhân khẩu → thành viên → lịch sử (kèm tổ).</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Cập nhật lưới</strong>Đóng hộp thoại, gọi <code>TaiPhuThuoc()</code>.</div>
+              <!-- [SỬA THÊM] trước: TaiPhuThuoc() -->
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Cập nhật lưới</strong>Đóng hộp thoại, gọi <code>NapLaiHoKhau()</code>.</div>
             </div>
 
             <div class="db-impact">
@@ -244,19 +379,48 @@
               <span class="db-chip"><span class="op op-log">Log</span><code>tblLichSuBienDong</code></span>
             </div>
 
-            <div class="qa-note"><strong>Điểm cần lưu ý khi demo:</strong> Sau khi khai sinh xong, <code>frmHoKhau.KhaiSinh()</code> hiện mới gọi <code>TaiPhuThuoc()</code> nên cột <em>Sĩ số</em> ở lưới trên chỉ tăng khi tải lại hộ khẩu. Đồng thời, cần nhập số CCCD 12 chữ số chưa từng xuất hiện trong cơ sở dữ liệu.</div>
+            <!-- [SỬA THÊM] trước: "Sĩ số chỉ tăng khi tải lại hộ khẩu" - đã sửa bằng NapLaiHoKhau() -->
+            <div class="qa-note"><strong>Điểm cần lưu ý khi demo:</strong> cột <em>Sĩ số</em> ở lưới trên tăng ngay sau khi khai sinh (đã sửa: trước đây chỉ nạp lưới thành viên). Cần nhập số CCCD 12 chữ số chưa từng xuất hiện trong cơ sở dữ liệu.</div>
           </div>
         </details>
 
-        <!-- 3.3 TÁCH HỘ -->
+        <!-- [SỬA THÊM] 4.6 THÊM THÀNH VIÊN (mục mới) -->
         <details class="module">
-          <summary>3.3. Nghiệp vụ Tách hộ — Nút <code>NutLuu</code> (<code>frmTachHo.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <summary>4.6. Thêm thành viên — Nút <code>NutLuu</code> (<code>frmThemPhuThuoc.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <div class="module-body">
+            <p>Đưa một nhân khẩu đang ở tự do vào hộ đang chọn với quan hệ, nghề nghiệp và ngày vào hộ.</p>
+            <div class="meta-row">
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>hopNhanKhau</code> (gõ được để tìm), <code>hopQuanHe</code>, <code>hopNgheNghiep</code> (≤ 100 ký tự, để trống thành <code>NULL</code>), <code>chonNgay</code> (tối đa hôm nay)</div>
+              <div class="meta-item"><b>Nguồn danh sách</b><code>sp_NhanKhau_DanhSachChuaCoHo</code>: còn sống, chưa là thành viên hộ nào, không là chủ hộ đang hoạt động.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Đang là thành viên hộ khác (65201), hộ không hoạt động (65202), người đã mất/chuyển đi (65203), đang là chủ hộ (65204), ngày ở tương lai (65205), trước ngày sinh (65206), trước ngày đăng ký hộ (65207).</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmThemPhuThuoc.Luu()</code></strong><code>TimNhanKhauDaChon()</code>: chữ gõ tay phải khớp đúng một người.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.ThemPhuThuoc</code></strong>Chặn ngày tương lai; cắt khoảng trắng, giới hạn 100 ký tự nghề nghiệp.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NguoiPhuThuoc_Them</code></strong>Trong giao dịch: khóa hộ, kiểm tra lại 65202, 65204, 65201 rồi thêm.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Nạp lại</strong><code>NapLaiHoKhau()</code> (Sĩ số cập nhật).</div>
+            </div>
+            <div class="db-impact">
+              <span class="db-chip"><span class="op op-ins">Insert</span><code>tblNguoiPhuThuoc</code></span>
+            </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> TV01–TV09.</div>
+          </div>
+        </details>
+        <!-- [/SỬA THÊM] -->
+
+        <!-- 4.7 TÁCH HỘ -->
+        <details class="module">
+          <summary>4.7. Nghiệp vụ Tách hộ — Nút <code>NutLuu</code> (<code>frmTachHo.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
           <div class="module-body">
             <p>Cho phép tách một người phụ thuộc đang cư trú hợp lệ ra khỏi hộ khẩu hiện tại để đứng tên làm <strong>chủ hộ mới</strong> tại một tổ dân phố (có thể giữ nguyên hoặc chuyển sang tổ dân phố khác).</p>
             <div class="meta-row">
-              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_pt.MaPhuThuoc</code>, <code>hopToDanPho</code>, <code>chonNgay</code>, <code>MaNhanVien</code></div>
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_pt.MaPhuThuoc</code>, <code>hopToDanPho</code> (chọn sẵn tổ hộ cũ), <code>chonNgay</code> (từ ngày vào hộ đến hôm nay), <code>MaNhanVien</code></div>
               <div class="meta-item"><b>Đầu ra</b>Mã hộ khẩu mới <code>@MaHoKhauMoi</code> (<code>OUTPUT</code>) và bản ghi lịch sử <em>Tách hộ</em>.</div>
-              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy người phụ thuộc đang hoạt động, chưa đủ 18 tuổi tại ngày tách hộ, tổ dân phố mới không tồn tại, không đủ điều kiện làm chủ hộ, ngày tách ở tương lai hoặc trước ngày vào hộ.</div>
+              <!-- [SỬA THÊM] thêm 65315 -->
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy người phụ thuộc đang hoạt động (65301), chưa đủ 18 tuổi tại ngày tách hộ (65303), tổ dân phố mới không tồn tại (65304), ngày ở tương lai (65305) hoặc trước ngày vào hộ (65306), không đủ điều kiện làm chủ hộ (65307), <strong>hộ hiện tại không còn hoạt động (65315)</strong>.</div>
             </div>
 
             <div class="flow-strip">
@@ -266,9 +430,10 @@
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoHoKhau.TachHo</code></strong>Tạo tham số <code>@MaHoKhauMoi</code> OUTPUT; gọi SP.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NghiepVu_TachHo</code></strong>Kiểm tra đủ 18 tuổi, ngày hợp lệ, tổ mới tồn tại, đủ điều kiện làm chủ hộ; chạy Transaction 3 bước.</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NghiepVu_TachHo</code></strong>Kiểm tra trước; trong giao dịch khóa và kiểm tra lại 65301, 65307; chạy 3 bước.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Đóng &amp; tải lại</strong><code>DialogResult.OK</code> → làm mới cả 2 lưới hộ/thành viên.</div>
+              <!-- [SỬA THÊM] trước: làm mới cả 2 lưới -->
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Chọn hộ mới</strong><code>NapLaiHoKhau(MaHoKhauMoi)</code> + báo số hộ mới.</div>
             </div>
 
             <div class="tx-box">
@@ -276,7 +441,7 @@
               <ol style="margin:0;padding-left:18px;font-size:13.5px;">
                 <li>Đóng dòng thành viên ở hộ cũ bằng cách cập nhật <code>NgayKetThuc = @NgayTach</code>.</li>
                 <li>Thêm hộ khẩu mới vào <code>tblHoKhau</code> và thu khóa chính bằng <code>SCOPE_IDENTITY()</code>.</li>
-                <li>Ghi nhật ký biến động loại <code>N'Tách hộ'</code> kèm mã hộ khẩu mới và mã nhân viên thực hiện.</li>
+                <li>Ghi nhật ký biến động loại <code>N'Tách hộ'</code> kèm mã hộ khẩu mới, tổ của hộ mới và mã nhân viên thực hiện.</li>
               </ol>
               <div class="db-impact">
                 <span class="db-chip"><span class="op op-upd">Update</span><code>tblNguoiPhuThuoc</code></span>
@@ -285,19 +450,70 @@
               </div>
             </div>
 
-            <div class="qa-note"><strong>Gợi ý trả lời vấn đáp:</strong> <em>“Nếu bước ghi lịch sử bị lỗi thì hộ mới có bị tạo dư không?”</em> — Không, vì cả ba câu lệnh nằm trong cùng một <code>BEGIN TRANSACTION</code> có <code>SET XACT_ABORT ON</code> và <code>ROLLBACK TRANSACTION</code> trong khối <code>CATCH</code>.</div>
+            <div class="qa-note"><strong>Gợi ý trả lời vấn đáp:</strong> <em>“Nếu bước ghi lịch sử bị lỗi thì hộ mới có bị tạo dư không?”</em> — Không, vì cả ba câu lệnh nằm trong cùng một <code>BEGIN TRANSACTION</code> có <code>SET XACT_ABORT ON</code> và <code>ROLLBACK TRANSACTION</code> trong khối <code>CATCH</code>. Kiểm thử: TH01–TH04.</div>
           </div>
         </details>
 
-        <!-- 3.4 CHUYỂN ĐI -->
+        <!-- [SỬA THÊM] 4.8 RỜI HỘ (mục mới - hộp thoại frmRoiHo) -->
         <details class="module">
-          <summary>3.4. Nghiệp vụ Chuyển đi — Nút <code>NutLuu</code> (<code>frmChuyenDi.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <summary>4.8. Kết thúc/Rời hộ — Nút <code>NutLuu</code> (<code>frmRoiHo.cs</code>) <span class="badge badge-accent">Enter / Alt+R</span></summary>
+          <div class="module-body">
+            <p>Ghi nhận một thành viên rời khỏi hộ (vẫn còn sống, vẫn ở địa bàn) vào một ngày cụ thể. Trước đây nút chỉ hỏi Có/Không rồi luôn lấy ngày hôm nay.</p>
+            <div class="meta-row">
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>pt.MaPhuThuoc</code>, <code>chonNgay</code> (từ ngày vào hộ đến hôm nay); nhãn cảnh báo <code>nhanCanhBao</code> nêu rõ người sắp rời hộ.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Thành viên không còn ở trong hộ (65208), ngày ở tương lai (65209), trước ngày vào hộ (65210).</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmRoiHo</code></strong>Nút “&amp;Rời hộ (Enter)”.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.KetThucPhuThuoc</code></strong>Chặn ngày tương lai.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NguoiPhuThuoc_KetThuc</code></strong>Trong giao dịch: khóa dòng thành viên, kiểm tra 65208, 65210 rồi đóng dòng.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Nạp lại</strong><code>NapLaiHoKhau()</code>.</div>
+            </div>
+            <div class="db-impact">
+              <span class="db-chip"><span class="op op-upd">Update</span><code>tblNguoiPhuThuoc</code> (NgayKetThuc)</span>
+            </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> KT01–KT05.</div>
+          </div>
+        </details>
+
+        <!-- [SỬA THÊM] 4.9 SỬA THÀNH VIÊN (mục mới - hộp thoại frmSuaPhuThuoc) -->
+        <details class="module">
+          <summary>4.9. Sửa thành viên — Nút <code>NutLuu</code> (<code>frmSuaPhuThuoc.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <div class="module-body">
+            <p>Sửa quan hệ với chủ hộ và nghề nghiệp của một thành viên đang ở. Dùng sau <em>Nhập hộ</em> để đổi quan hệ mặc định “Khác” cho đúng.</p>
+            <div class="meta-row">
+              <div class="meta-item"><b>Dữ liệu đầu vào</b><code>pt.MaPhuThuoc</code>, <code>hopQuanHe</code>, <code>hopNgheNghiep</code> (≤ 100 ký tự, để trống thành <code>NULL</code>)</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Thành viên không còn ở trong hộ (65211), quan hệ không hợp lệ (65212).</div>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step layer-gui"><span class="step-tag">GUI</span><strong><code>frmSuaPhuThuoc</code></strong>Chọn sẵn quan hệ và nghề nghiệp hiện tại.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-bus"><span class="step-tag">BUS</span><strong><code>DieuLeHoKhau.SuaPhuThuoc</code></strong>Cắt khoảng trắng, giới hạn 100 ký tự.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NguoiPhuThuoc_Sua</code></strong>Kiểm tra 65211, 65212 rồi cập nhật.</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Nạp lại</strong><code>NapLaiHoKhau()</code>.</div>
+            </div>
+            <div class="db-impact">
+              <span class="db-chip"><span class="op op-upd">Update</span><code>tblNguoiPhuThuoc</code> (MaQuanHe, NgheNghiep)</span>
+            </div>
+            <div class="qa-note"><strong>Kiểm thử:</strong> SV01–SV03.</div>
+          </div>
+        </details>
+        <!-- [/SỬA THÊM] -->
+
+        <!-- 4.10 CHUYỂN ĐI -->
+        <details class="module">
+          <summary>4.10. Nghiệp vụ Chuyển đi — Nút <code>NutLuu</code> (<code>frmChuyenDi.cs</code>, mở từ <code>frmNhanKhau</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
           <div class="module-body">
             <p>Ghi nhận việc một nhân khẩu rời khỏi địa bàn cư trú hiện tại. Hệ thống tự động đóng tư cách thành viên, xử lý trạng thái hộ nếu người đó sống một mình và lưu vết lý do chuyển đi.</p>
             <div class="meta-row">
               <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_nk.MaNhanKhau</code>, <code>chonNgay</code>, <code>hopMoTa</code> (tùy chọn), <code>MaNhanVien</code></div>
-              <div class="meta-item"><b>Ràng buộc bảo vệ</b>Trigger <code>trg_NhanKhau_ChanBaoTuChuHo</code> chặn nếu là chủ hộ nhưng hộ còn thành viên khác.</div>
-              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy nhân khẩu, người không còn sống, ngày chuyển đi ở tương lai hoặc trước ngày vào hộ.</div>
+              <div class="meta-item"><b>Ràng buộc bảo vệ</b>Trigger <code>trg_NhanKhau_ChanBaoTuChuHo</code> chặn nếu là chủ hộ nhưng hộ còn thành viên khác (60101).</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy nhân khẩu (65312), người không còn sống (65310), ngày chuyển đi ở tương lai (65305) hoặc trước ngày vào hộ (65306).</div>
             </div>
 
             <div class="flow-strip">
@@ -307,7 +523,7 @@
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoHoKhau.ChuyenDi</code></strong>Chuyển ghi chú <code>null</code> sang <code>DBNull.Value</code>.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NghiepVu_ChuyenDi</code></strong>Cập nhật trạng thái, kích hoạt Trigger, ghi lịch sử.</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NghiepVu_ChuyenDi</code></strong>Cập nhật trạng thái, kích hoạt Trigger, ghi lịch sử (kèm tổ của hộ).</div>
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Phản hồi kết quả</strong>Đóng hộp thoại hoặc hiện cảnh báo từ Trigger/SP.</div>
             </div>
@@ -321,15 +537,15 @@
           </div>
         </details>
 
-        <!-- 3.5 BÁO TỬ -->
+        <!-- 4.11 BÁO TỬ -->
         <details class="module">
-          <summary>3.5. Nghiệp vụ Báo tử — Nút <code>NutLuu</code> (<code>frmBaoTu.cs</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
+          <summary>4.11. Nghiệp vụ Báo tử — Nút <code>NutLuu</code> (<code>frmBaoTu.cs</code>, mở từ <code>frmNhanKhau</code>) <span class="badge badge-accent">Enter / Alt+L</span></summary>
           <div class="module-body">
             <p>Khai báo ngày mất cho nhân khẩu đang còn sống. Tương tự nghiệp vụ Chuyển đi, hệ thống không cho phép báo tử chủ hộ khi hộ vẫn còn người phụ thuộc cư trú.</p>
             <div class="meta-row">
               <div class="meta-item"><b>Dữ liệu đầu vào</b><code>_nk.MaNhanKhau</code>, <code>chonNgayMat</code>, <code>MaNhanVien</code></div>
               <div class="meta-item"><b>Ràng buộc ngày tháng</b><code>NgaySinh ≤ NgayMat ≤ hôm nay</code> và <code>NgayMat ≥ ngày vào hộ</code>.</div>
-              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy nhân khẩu, người đã mất hoặc đã chuyển đi, ngày mất ở tương lai, trước ngày sinh hoặc trước ngày vào hộ.</div>
+              <div class="meta-item"><b>Các trường hợp bị từ chối</b>Không tìm thấy nhân khẩu (65312), người đã mất hoặc đã chuyển đi (65310), ngày mất ở tương lai (65305), trước ngày sinh (65313) hoặc trước ngày vào hộ (65306); chủ hộ còn thành viên (trigger 60101).</div>
             </div>
 
             <div class="flow-strip">
@@ -339,7 +555,7 @@
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-dal"><span class="step-tag">DAL</span><strong><code>KhoNhanKhau.BaoTu</code></strong>Gọi thủ tục <code>sp_NhanKhau_BaoTu</code>.</div>
               <div class="flow-arrow">→</div>
-              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NhanKhau_BaoTu</code></strong>Đổi <code>Đã mất</code>, đóng dòng NPT, giải thể hộ nếu hết người.</div>
+              <div class="flow-step layer-sql"><span class="step-tag">SQL</span><strong><code>sp_NhanKhau_BaoTu</code></strong>Đổi <code>Đã mất</code>, đóng dòng NPT, giải thể hộ nếu hết người, ghi lịch sử (kèm tổ).</div>
               <div class="flow-arrow">→</div>
               <div class="flow-step layer-ui"><span class="step-tag">UI</span><strong>Phản hồi kết quả</strong>OK đóng dialog; lỗi Trigger hiện cảnh báo.</div>
             </div>
@@ -353,9 +569,9 @@
           </div>
         </details>
 
-        <!-- 3.6 LỊCH SỬ & BÁO CÁO -->
+        <!-- 4.12 LỊCH SỬ & BÁO CÁO -->
         <details class="module">
-          <summary>3.6. Tra cứu Lịch sử (<code>frmLichSu.NutLamMoi</code>) &amp; In báo cáo (<code>frmBaoCao.NutXem</code>) <span class="badge badge-info">Chỉ đọc</span></summary>
+          <summary>4.12. Tra cứu Lịch sử (<code>frmLichSu.NutLamMoi</code>) &amp; In báo cáo (<code>frmBaoCao.NutXem</code>) <span class="badge badge-info">Chỉ đọc</span></summary>
           <div class="module-body">
             <ul>
               <li><strong>Nút Làm mới (<code>frmLichSu.NutLamMoi_Click → Nap()</code>):</strong> gọi <code>DieuLeHeThong.LichSuDanhSach()</code> lấy toàn bộ nhật ký biến động mới nhất và đổ vào lưới <code>luoi</code> (đã tắt <code>AutoGenerateColumns</code> để giữ đúng tiêu đề cột tiếng Việt trong Designer).</li>
@@ -367,9 +583,87 @@
                   <li>Nạp mẫu báo cáo (<code>Load</code>), truyền dữ liệu kiểu Push (<code>SetDataSource</code>) và gán vào <code>trinhXem.ReportSource</code>.</li>
                 </ol>
               </li>
+              <!-- [SỬA THÊM] -->
+              <li><strong>Báo cáo biến động theo tổ:</strong> <code>vw_BaoCao_BienDongToDanPho</code> và <code>sp_BaoCao_BienDongToDanPho</code> lọc theo cột <code>tblLichSuBienDong.MaToDanPho</code> (tổ tại thời điểm biến động). Trước đây lấy theo tổ <em>hiện tại</em> của hộ, nên hộ đã chuyển tổ hoặc người đã tách hộ bị tính sai tổ.</li>
             </ul>
           </div>
         </details>
+
+        <!-- [SỬA THÊM] Mục 5: khóa dòng và kiểm thử. -->
+        <h2 id="khoa-dong">5. Khóa dòng trong giao dịch và kiểm thử</h2>
+        <div class="tx-box">
+          <div class="tx-box-title">Vì sao kiểm tra 2 lần: trước giao dịch và bên trong giao dịch có khóa?</div>
+          <p style="font-size:13.6px;margin-bottom:8px;">
+            Hai cán bộ có thể bấm Lưu gần như cùng lúc, ví dụ cùng thêm một người vào hai hộ khác nhau. Nếu chỉ kiểm tra rồi mới ghi, cả hai đều thấy “hợp lệ” và cùng ghi được (lỗi tranh chấp).
+            Vì vậy mỗi thủ tục làm theo mẫu:
+          </p>
+          <ol style="margin:0 0 8px;padding-left:18px;font-size:13.5px;">
+            <li><strong>Kiểm tra trước</strong> các điều kiện đơn giản (ngày, tuổi, tồn tại) để báo lỗi sớm.</li>
+            <li><code>SET XACT_ABORT ON</code> → <code>BEGIN TRY / BEGIN TRANSACTION</code>.</li>
+            <li><strong>Kiểm tra lại có khóa</strong>: <code>SELECT … WITH (UPDLOCK, HOLDLOCK)</code> giữ khóa đến hết giao dịch, giao dịch thứ hai phải chờ và sẽ thấy dữ liệu mới.</li>
+            <li>Ghi dữ liệu → <code>COMMIT</code>; trong <code>CATCH</code>: <code>IF XACT_STATE() &lt;&gt; 0 ROLLBACK; THROW;</code></li>
+          </ol>
+          <p style="font-size:13.4px;color:var(--text-muted);margin:0;">
+            Thứ tự khóa luôn là <code>tblHoKhau</code> trước, <code>tblNguoiPhuThuoc</code> sau, để hai giao dịch không chờ nhau vòng tròn (deadlock).
+            Áp dụng trong: Đăng ký hộ mới, Thêm thành viên, Rời hộ, Khai sinh, Giải thể, Tách hộ, Nhập hộ.
+          </p>
+        </div>
+        <div class="qa-note"><strong>Kiểm thử tự động:</strong> <code>03_CSDL/KiemThu_NghiepVu.sql</code> chạy mỗi ca trong một giao dịch rồi <code>ROLLBACK</code> (CSDL không đổi), so mã lỗi mong đợi với mã lỗi thực tế. Kết quả hiện tại: <strong>74/74 ca đạt</strong> trên CSDL tạo mới và trên CSDL thật. Bộ kiểm thử không kiểm được tranh chấp đồng thời; phần khóa dòng được kiểm bằng cách đọc mã.</div>
+
+        <h2 id="ma-loi">6. Bảng mã lỗi nghiệp vụ</h2>
+        <p>Thủ tục báo lỗi bằng <code>THROW 65xxx</code>; <code>Soat.BoTuTrigger</code> chuyển lỗi có mã ≥ 60000 thành <code>LoiDieuLe</code> và giao diện hiện nguyên văn thông điệp.</p>
+        <div class="filter-bar">
+          <input class="filter-input" type="search" placeholder="Lọc theo mã lỗi, thủ tục hoặc nội dung..." data-filter-table="maLoiTable" />
+        </div>
+        <div class="table-wrap">
+          <table id="maLoiTable">
+            <thead>
+              <tr><th>Mã</th><th>Thủ tục / nơi phát sinh</th><th>Ý nghĩa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>60101</code></td><td><code>trg_NhanKhau_ChanBaoTuChuHo</code></td><td>Không báo tử/chuyển đi chủ hộ khi hộ còn người phụ thuộc.</td></tr>
+              <tr><td><code>65101</code></td><td><code>sp_HoKhau_ThemMoi</code></td><td>Người này không đủ điều kiện làm chủ hộ (đã mất/chuyển đi hoặc đang là chủ hộ khác).</td></tr>
+              <tr><td><code>65102</code></td><td><code>sp_HoKhau_GiaiThe</code></td><td>Hộ vẫn còn người phụ thuộc, không giải thể được.</td></tr>
+              <tr><td><code>65103</code></td><td><code>sp_HoKhau_GiaiThe</code></td><td>Chỉ giải thể được hộ đang hoạt động.</td></tr>
+              <tr><td><code>65104</code></td><td><code>sp_HoKhau_Sua</code></td><td>Chỉ chuyển tổ được cho hộ đang hoạt động.</td></tr>
+              <tr><td><code>65105</code></td><td><code>sp_HoKhau_Sua</code></td><td>Tổ dân phố mới không tồn tại.</td></tr>
+              <tr><td><code>65106</code></td><td><code>sp_HoKhau_Sua</code></td><td>Hộ đang thuộc tổ này rồi.</td></tr>
+              <tr><td><code>65107</code></td><td><code>sp_HoKhau_ThemMoi</code></td><td>Người này đang là thành viên hộ khác, hãy dùng Tách hộ.</td></tr>
+              <tr><td><code>65108</code></td><td><code>sp_HoKhau_ThemMoi</code></td><td>Chủ hộ phải đủ 18 tuổi tại ngày đăng ký.</td></tr>
+              <tr><td><code>65109</code></td><td><code>sp_HoKhau_ThemMoi</code></td><td>Ngày đăng ký không được ở tương lai.</td></tr>
+              <tr><td><code>65110</code></td><td><code>sp_HoKhau_ThemMoi</code></td><td>Tổ dân phố không tồn tại.</td></tr>
+              <tr><td><code>65201</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Người này đang là thành viên của hộ khác.</td></tr>
+              <tr><td><code>65202</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Chỉ thêm được vào hộ đang hoạt động.</td></tr>
+              <tr><td><code>65203</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Chỉ thêm được nhân khẩu còn sống.</td></tr>
+              <tr><td><code>65204</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Người này đang là chủ hộ của một hộ đang hoạt động.</td></tr>
+              <tr><td><code>65205</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Ngày thêm vào hộ không được ở tương lai.</td></tr>
+              <tr><td><code>65206</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Ngày thêm không được trước ngày sinh.</td></tr>
+              <tr><td><code>65207</code></td><td><code>sp_NguoiPhuThuoc_Them</code></td><td>Ngày thêm không được trước ngày đăng ký hộ.</td></tr>
+              <tr><td><code>65208</code></td><td><code>sp_NguoiPhuThuoc_KetThuc</code></td><td>Không tìm thấy thành viên đang ở trong hộ.</td></tr>
+              <tr><td><code>65209</code></td><td><code>sp_NguoiPhuThuoc_KetThuc</code></td><td>Ngày rời hộ không được ở tương lai.</td></tr>
+              <tr><td><code>65210</code></td><td><code>sp_NguoiPhuThuoc_KetThuc</code></td><td>Ngày rời hộ không được trước ngày vào hộ.</td></tr>
+              <tr><td><code>65211</code></td><td><code>sp_NguoiPhuThuoc_Sua</code></td><td>Chỉ sửa được thành viên đang ở trong hộ.</td></tr>
+              <tr><td><code>65212</code></td><td><code>sp_NguoiPhuThuoc_Sua</code></td><td>Quan hệ với chủ hộ không hợp lệ.</td></tr>
+              <tr><td><code>65301</code></td><td><code>sp_NghiepVu_TachHo</code></td><td>Không tìm thấy người phụ thuộc đang hoạt động để tách hộ.</td></tr>
+              <tr><td><code>65302</code></td><td><code>sp_NghiepVu_NhapHo</code></td><td>Không tìm thấy hộ cũ đang hoạt động.</td></tr>
+              <tr><td><code>65303</code></td><td><code>sp_NghiepVu_TachHo</code></td><td>Người tách hộ phải đủ 18 tuổi tại ngày tách.</td></tr>
+              <tr><td><code>65304</code></td><td><code>sp_NghiepVu_TachHo</code></td><td>Tổ dân phố của hộ mới không tồn tại.</td></tr>
+              <tr><td><code>65305</code></td><td>Tách hộ, Nhập hộ, Chuyển đi, Báo tử, Khai sinh</td><td>Ngày nghiệp vụ không được ở tương lai.</td></tr>
+              <tr><td><code>65306</code></td><td>Tách hộ, Nhập hộ, Chuyển đi, Báo tử</td><td>Ngày nghiệp vụ không được trước ngày vào hộ (hoặc ngày đăng ký hộ nguồn).</td></tr>
+              <tr><td><code>65307</code></td><td><code>sp_NghiepVu_TachHo</code></td><td>Người này không đủ điều kiện làm chủ hộ.</td></tr>
+              <tr><td><code>65308</code></td><td><code>sp_NghiepVu_NhapHo</code></td><td>Hộ nguồn và hộ đích không được trùng nhau.</td></tr>
+              <tr><td><code>65309</code></td><td><code>sp_NghiepVu_NhapHo</code></td><td>Hộ đích phải đang hoạt động.</td></tr>
+              <tr><td><code>65310</code></td><td>Nhập hộ, Chuyển đi, Báo tử</td><td>Người liên quan không còn sống/cư trú.</td></tr>
+              <tr><td><code>65311</code></td><td><code>sp_NhanKhau_KhaiSinh</code></td><td>Chỉ khai sinh được vào hộ đang hoạt động.</td></tr>
+              <tr><td><code>65312</code></td><td>Chuyển đi, Báo tử</td><td>Không tìm thấy nhân khẩu.</td></tr>
+              <tr><td><code>65313</code></td><td><code>sp_NhanKhau_BaoTu</code></td><td>Ngày mất không được trước ngày sinh.</td></tr>
+              <tr><td><code>65314</code></td><td><code>sp_NghiepVu_NhapHo</code></td><td>Danh mục quan hệ chưa có mục “Khác”.</td></tr>
+              <tr><td><code>65315</code></td><td><code>sp_NghiepVu_TachHo</code></td><td>Hộ hiện tại của người này không còn hoạt động.</td></tr>
+              <tr><td><code>65316</code></td><td><code>sp_NghiepVu_NhapHo</code></td><td>Ngày nhập hộ không được trước ngày đăng ký của hộ đích.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- [/SỬA THÊM] -->
 
         <div class="pager">
           <a href="pham-duc-long.html"><small>← Trang trước</small><strong>Bảo vệ – Phạm Đức Long</strong></a>
@@ -379,7 +673,8 @@
 
       <footer class="page-footer">
         <span>Chi tiết nghiệp vụ &amp; luồng xử lý các nút – Bản IT09_PhamDucLong_N09_D09</span>
-        <span>Nguồn mã: <code>frmHoKhau.cs</code>, <code>frmTachHo.cs</code>, <code>frmNhapHo.cs</code>, <code>frmChuyenDi.cs</code>, <code>frmBaoTu.cs</code>, <code>frmKhaiSinh.cs</code>, <code>frmBaoCao.cs</code>, <code>08_SP_NghiepVu.sql</code></span>
+        <!-- [SỬA THÊM] bổ sung nguồn mã -->
+        <span>Nguồn mã: <code>frmHoKhau.cs</code>, <code>frmDangKyHoMoi.cs</code>, <code>frmChonToDanPho.cs</code>, <code>frmNhapHo.cs</code>, <code>frmKhaiSinh.cs</code>, <code>frmThemPhuThuoc.cs</code>, <code>frmTachHo.cs</code>, <code>frmRoiHo.cs</code>, <code>frmSuaPhuThuoc.cs</code>, <code>frmChuyenDi.cs</code>, <code>frmBaoTu.cs</code>, <code>frmBaoCao.cs</code>, <code>07_SP_NhanKhau_HoKhau.sql</code>, <code>08_SP_NghiepVu.sql</code>, <code>KiemThu_NghiepVu.sql</code></span>
       </footer>
     </div>
   </div>
